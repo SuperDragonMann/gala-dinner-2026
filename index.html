@@ -71,9 +71,12 @@ img{max-width:100%}
 .facts .ico svg{width:22px;height:22px;stroke:#fff6e6;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .facts b{display:block;font-family:Delius,cursive;font-weight:400;font-size:19px;color:#fff;line-height:1.25}
 .facts span{font-size:14px;opacity:.9}
+.dirlink{display:inline-block;margin-top:6px;color:#fff;font-weight:700;font-size:14px;text-decoration:underline;text-underline-offset:3px}
 .cta-wrap{text-align:center;margin-top:22px}
 .cta{display:inline-flex;align-items:center;gap:10px;background:var(--cream);color:var(--red);font-weight:700;padding:13px 26px;border-radius:99px;text-decoration:none;box-shadow:0 10px 24px -12px rgba(0,0,0,.5);transition:transform .2s}
 .cta:hover{transform:translateY(-2px)}
+.cta.ghost2{background:transparent;color:#fff6e6;border:1.5px solid rgba(255,246,230,.6);box-shadow:none;margin-left:8px}
+@media(max-width:520px){.cta.ghost2{margin:10px 0 0}}
 .cta i{font-style:normal;display:inline-block;animation:nudge 1.6s ease-in-out infinite}
 @keyframes nudge{50%{transform:translateY(3px)}}
 
@@ -301,9 +304,9 @@ footer img{height:44px;width:auto}
   <ul>
     <li><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="16" rx="2"/><path d="M3 10h18M8 3v4M16 3v4"/></svg></span><div><b>Thursday 3 December 2026</b><span>2026年12月3日（星期四）</span></div></li>
     <li><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></span><div><b>6:00pm – 9:00pm</b><span>Reception opens at 6:00pm</span></div></li>
-    <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>9/F, Bank of China (Hong Kong) Complex</b><span>City University of Hong Kong, Kowloon Tong</span></div></li>
+    <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>9/F, Bank of China (Hong Kong) Complex</b><span>Faculty Lounge, City University of Hong Kong, Kowloon Tong</span><a class="dirlink" href="directions.html">Step-by-step directions →</a></div></li>
   </ul>
-  <div class="cta-wrap"><a class="cta" href="#menu">Choose my main course 選擇主菜 <i>↓</i></a></div>
+  <div class="cta-wrap"><a class="cta" href="#menu">Choose my main course 選擇主菜 <i>↓</i></a> <a class="cta ghost2" href="directions.html">How to get there 路線指引</a></div>
 </section>
 
 <main>
@@ -398,6 +401,7 @@ footer img{height:44px;width:auto}
           <a class="btn sm ghost" id="ocal" target="_blank" rel="noopener">Outlook.com</a>
         </div>
       </div>
+      <p style="margin:16px 0 0"><a class="btn sm ghost" href="directions.html">How to get to the Faculty Lounge →</a></p>
       <div class="linkbox hide" id="linkBox">Bookmark your personal link to view or change your choice later:<code id="myLink"></code><button class="btn sm ghost" type="button" id="copyBtn">Copy link</button></div>
       <div class="done-actions"><button class="btn ghost" type="button" id="changeBtn">Change my choice 更改選擇</button></div>
     </div>

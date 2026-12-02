@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Directions · Gala Dinner 2026 · Faculty Lounge, CityU</title>
+<meta name="description" content="Step-by-step route from Kowloon Tong MTR to the Faculty Lounge, 9/F Bank of China (Hong Kong) Complex, City University of Hong Kong.">
+<meta property="og:title" content="How to get to the Gala Dinner · Faculty Lounge 9/F, CityU">
+<meta property="og:image" content="https://superdragonmann.github.io/gala-dinner-2026/assets/route/lift20.webp">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#b2351f">
+<link rel="icon" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Delius&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: precise, calm wayfinding — an airport/metro signage sheet in the gala's colours
+   IDEA: a transit line diagram of the walk, each stop a real photo with a "look for" marker
+   PICTURE: the step viewer — big photo, pulsing target, floor indicator
+   COLOUR: gala red, cream paper, ink; CityU zone colours on the route line (purple zone, red zone, gold goal)
+   TYPE: Archivo (signage numerals) + Noto Sans HK; Delius only for the event name  LAYOUT: header, line diagram, viewer, map + other ways */
+:root{--red:#b2351f;--red-d:#8f2915;--cream:#f6ead3;--paper:#fffaf0;--ink:#231a15;--soft:#6b5a4e;--line:#e6d6b8;--slate:#5d6670;--cityu:#2a1d17;--purple:#7a3e9d;--gold:#c9973a}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "Noto Sans HK",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;line-height:1.1;text-wrap:balance}
+a{color:inherit}
+.num{font-family:Archivo,"Noto Sans HK",sans-serif;font-stretch:112%;font-weight:800}
+
+/* header */
+header{background:var(--red);color:#fff6e6;padding:18px max(5vw,16px) 26px}
+.hwrap{max-width:1160px;margin:0 auto}
+.top{display:flex;align-items:center;gap:18px;flex-wrap:wrap;justify-content:space-between}
+.logos{display:flex;gap:22px;align-items:center}
+.logos img{height:40px;width:auto}
+.back{color:#fff6e6;text-decoration:none;font-size:14px;border:1px solid rgba(255,246,230,.45);border-radius:99px;padding:8px 14px;white-space:nowrap}
+.back:hover{background:rgba(255,246,230,.12)}
+.kick{margin-top:26px;font:700 13px/1 Archivo,sans-serif;font-stretch:118%;letter-spacing:.14em;opacity:.85}
+header h1{font:800 clamp(30px,4.6vw,50px)/1.05 Archivo,sans-serif;font-stretch:112%;margin-top:10px;letter-spacing:-.01em}
+header h1 span{display:block;font:400 clamp(17px,2vw,21px)/1.4 "Noto Sans HK",sans-serif;font-stretch:100%;letter-spacing:0;opacity:.92;margin-top:8px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+.chip{display:inline-flex;align-items:center;gap:8px;background:rgba(255,246,230,.12);border:1px solid rgba(255,246,230,.3);border-radius:10px;padding:8px 12px;font-size:14px}
+.chip b{font:800 16px Archivo,sans-serif;font-stretch:112%}
+.chip svg{width:18px;height:18px;stroke:#fff6e6;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* sections */
+.wrap{max-width:1160px;margin:0 auto;padding:clamp(28px,4.5vw,54px) max(5vw,16px)}
+.sh{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:18px}
+.sh h2{font:800 clamp(22px,2.8vw,30px)/1.1 Archivo,sans-serif;font-stretch:112%}
+.sh p{margin:0;color:var(--soft);font-size:14.5px}
+
+/* route line */
+.lineCard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px clamp(14px,2.5vw,28px) 18px;box-shadow:0 20px 40px -32px rgba(70,30,10,.5)}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));position:relative}
+.stop{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;padding:0 2px;background:none;border:0;font:inherit;color:inherit}
+.stop::before{content:"";position:absolute;top:15px;left:0;right:0;height:8px;background:var(--seg,#ccc)}
+#stops li:first-child .stop::before{left:50%}#stops li:last-child .stop::before{right:50%}
+.stop .dot{position:relative;z-index:1;width:38px;height:38px;border-radius:50%;background:#fff;border:4px solid var(--seg,#ccc);display:grid;place-items:center;font:800 15px Archivo,sans-serif;font-stretch:112%;transition:transform .25s,background .25s,color .25s}
+.stop .lv{margin-top:8px;font:800 12px Archivo,sans-serif;font-stretch:115%;letter-spacing:.06em;color:var(--seg)}
+.stop .nm{font-size:13px;line-height:1.3;color:var(--soft);margin-top:2px}
+.stop.on .dot{background:var(--seg);color:#fff;transform:scale(1.18);box-shadow:0 0 0 6px color-mix(in srgb,var(--seg) 22%,transparent)}
+.stop.on .nm{color:var(--ink);font-weight:700}
+.stop.goal .dot{border-color:var(--gold);background:var(--gold);color:#fff}
+.stop:focus-visible{outline:3px solid rgba(178,53,31,.4);outline-offset:4px;border-radius:12px}
+.legend{display:flex;gap:18px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px dashed var(--line);font-size:13.5px;color:var(--soft)}
+.legend i{display:inline-block;width:22px;height:6px;border-radius:3px;margin-right:7px;vertical-align:middle}
+
+/* viewer */
+.viewer{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 26px 50px -34px rgba(70,30,10,.6);margin-top:22px}
+.ph{position:relative;background:#1c1512;aspect-ratio:4/5;overflow:hidden}
+.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.ph img.on{opacity:1;transform:none}
+.ph .illus{position:absolute;inset:0;display:none;place-items:center;background:linear-gradient(160deg,#3b4148,#20252a);color:#e9eef2}
+.ph .illus.on{display:grid}
+.ph .illus svg{width:min(70%,320px)}
+.target{position:absolute;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;border:3px solid #ffd36b;box-shadow:0 0 0 4px rgba(0,0,0,.25);pointer-events:none;opacity:0;transition:opacity .3s,left .5s,top .5s}
+.target::after{content:"";position:absolute;inset:-3px;border-radius:50%;border:3px solid #ffd36b;animation:ping 1.6s ease-out infinite}
+.target.on{opacity:1}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(2.1);opacity:0}}
+.tag{position:absolute;left:14px;top:14px;display:flex;gap:8px;align-items:center;background:rgba(20,14,11,.72);backdrop-filter:blur(6px);color:#fff;border-radius:10px;padding:7px 11px;font-size:13px}
+.tag b{font:800 15px Archivo,sans-serif;font-stretch:112%}
+.look{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,250,240,.94);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
+.look svg{flex:none;width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2.2}
+.look:empty{display:none}
+.info{display:flex;flex-direction:column;padding:clamp(22px,3vw,38px)}
+.count{font:800 13px Archivo,sans-serif;font-stretch:118%;letter-spacing:.14em;color:var(--soft)}
+.big{display:flex;gap:16px;align-items:flex-start;margin-top:14px}
+.big .n{flex:none;width:64px;height:64px;border-radius:16px;background:var(--seg,var(--red));color:#fff;display:grid;place-items:center;font:800 32px Archivo,sans-serif;font-stretch:112%;transition:background .3s}
+.big h3{font:800 clamp(22px,2.4vw,28px)/1.15 Archivo,sans-serif;font-stretch:108%}
+.big .zh{margin-top:6px;font-size:17px;font-weight:700;color:var(--soft)}
+.desc{margin:20px 0 0;font-size:17px;line-height:1.6}
+.descz{margin:8px 0 0;font-size:15px;color:var(--soft)}
+.note{margin-top:16px;background:#fff3df;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px}
+.note:empty{display:none}
+.floors{display:flex;gap:6px;margin-top:auto;padding-top:24px;align-items:flex-end}
+.floors span{flex:1;text-align:center;font:800 13px Archivo,sans-serif;font-stretch:112%;padding:9px 0;border-radius:8px;background:#efe3cc;color:#9a8a7a;transition:all .3s}
+.floors span.on{background:var(--ink);color:#fff}
+.floors span.goal.on{background:var(--gold)}
+.floors em{font-style:normal;font-size:12px;color:var(--soft);margin-right:4px;align-self:center;white-space:nowrap}
+.nav{display:flex;gap:10px;margin-top:16px}
+.btn{flex:1;min-height:52px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px "Noto Sans HK",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .2s,transform .15s}
+.btn:hover{background:var(--red-d)}
+.btn:active{transform:scale(.98)}
+.btn.ghost{background:#fff;color:var(--red)}
+.btn.ghost:hover{background:#fff1ea}
+.btn[disabled]{opacity:.4;cursor:default}
+.btn svg{width:20px;height:20px;stroke:currentColor;fill:none;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round}
+.prog{height:4px;background:#efe3cc;border-radius:4px;margin-top:14px;overflow:hidden}
+.prog b{display:block;height:100%;background:linear-gradient(90deg,var(--red),var(--gold));transition:width .4s}
+
+/* map + ways */
+.two{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:22px}
+.mapCard{background:var(--paper);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.mapCard iframe{display:block;width:100%;height:360px;border:0;filter:saturate(.85)}
+.mapCard .row{display:flex;gap:10px;padding:14px;flex-wrap:wrap}
+.mapCard .btn{min-height:46px;font-size:15px}
+.ways{display:grid;gap:14px}
+.way{background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:16px 18px;display:flex;gap:14px}
+.way .ic{flex:none;width:44px;height:44px;border-radius:12px;background:var(--ink);display:grid;place-items:center}
+.way .ic svg{width:24px;height:24px;stroke:#fff;fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.way h3{font:800 17px Archivo,sans-serif;font-stretch:110%}
+.way p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
+.way p b{color:var(--ink)}
+.help{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--ink);color:#fff6e6;border-radius:16px;padding:18px 20px;margin-top:22px}
+.help b{font:800 22px Archivo,sans-serif;font-stretch:112%;color:#fff}
+.help a{color:#fff;font-weight:700}
+footer{background:var(--red);color:#fff6e6;text-align:center;padding:24px 16px;font-size:13.5px}
+footer a{color:#fff}
+
+@media(max-width:900px){
+  .viewer{grid-template-columns:1fr}
+  .ph{aspect-ratio:4/4.2}
+  .two{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .stops{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:84px;overflow-x:auto;scroll-snap-type:x mandatory;padding:10px 0 8px;scrollbar-width:thin}
+  .legend{gap:6px 14px;font-size:12.5px}
+  .stop{scroll-snap-align:center}
+  .logos img{height:32px}
+  .floors em{display:none}
+  .mapCard iframe{height:280px}
+}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+@media print{header{background:#fff;color:#000}.viewer,.mapCard,.nav{display:none}}
+</style>
+</head>
+<body>
+<header>
+  <div class="hwrap">
+    <div class="top">
+      <div class="logos"><img src="assets/logo-nexx.png" alt="NEXX Innovation Alliance"><img src="assets/logo-hksaii.png" alt="HKSAII"></div>
+      <a class="back" href="./">← Menu &amp; rundown</a>
+    </div>
+    <div class="kick">GALA DINNER · THU 3 DEC 2026 · RECEPTION 6:00PM</div>
+    <h1>How to get to the Faculty Lounge<span>9/F, Bank of China (Hong Kong) Complex, City University of Hong Kong · 香港城市大學 中國銀行(香港)綜合樓 9 樓 教職員餐廳</span></h1>
+    <div class="chips">
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></svg>From <b>Kowloon Tong MTR · Exit C</b></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About <b>12 min</b> walk</span>
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9l2-2 2 2M10 15l2 2 2-2"/></svg>Take <b>Lift 20 → 9/F</b></span>
+    </div>
+  </div>
+</header>
+
+<main>
+<section class="wrap" aria-labelledby="h-route">
+  <div class="sh"><h2 id="h-route">Your route · 路線</h2><p>Tap any stop, use ← → keys, or swipe the photo.</p></div>
+  <div class="lineCard">
+    <ol class="stops" id="stops"></ol>
+    <div class="legend">
+      <span><i style="background:var(--slate)"></i>MTR &amp; Festival Walk</span>
+      <span><i style="background:var(--cityu)"></i>Yeung Kin Man Academic Building</span>
+      <span><i style="background:var(--purple)"></i>Purple zone, 4/F</span>
+      <span><i style="background:var(--red)"></i>Red zone · BOC Complex</span>
+      <span><i style="background:var(--gold)"></i>Faculty Lounge</span>
+    </div>
+  </div>
+
+  <div class="viewer" id="viewer">
+    <div class="ph" id="ph">
+      <div class="illus" id="illus"></div>
+      <span class="target" id="target"></span>
+      <div class="tag"><span>Level</span><b id="tagLv"></b></div>
+      <div class="look" id="look"></div>
+    </div>
+    <div class="info" style="--seg:var(--red)" id="info">
+      <div class="count" id="count"></div>
+      <div class="big"><div class="n" id="bigN"></div><div><h3 id="title"></h3><div class="zh" id="titleZh"></div></div></div>
+      <p class="desc" id="desc"></p>
+      <p class="descz" id="descZh"></p>
+      <div class="note" id="note"></div>
+      <div class="floors" id="floors"><em>Floor</em><span data-f="MTR">MTR</span><span data-f="LG1">LG1</span><span data-f="3F">3/F</span><span data-f="4F">4/F</span><span data-f="9F" class="goal">9/F</span></div>
+      <div class="prog"><b id="prog"></b></div>
+      <div class="nav">
+        <button class="btn ghost" id="prev" type="button"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
+        <button class="btn" id="next" type="button">Next<svg viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></svg></button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" style="padding-top:0" aria-labelledby="h-map">
+  <div class="sh"><h2 id="h-map">Map &amp; other ways to arrive</h2><p>Address: 83 Tat Chee Avenue, Kowloon Tong · 九龍塘達之路 83 號</p></div>
+  <div class="two">
+    <div class="mapCard">
+      <iframe title="Map of City University of Hong Kong" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Bank%20of%20China%20(Hong%20Kong)%20Complex%2C%20City%20University%20of%20Hong%20Kong&z=17&output=embed"></iframe>
+      <div class="row">
+        <a class="btn" href="https://www.google.com/maps/search/?api=1&query=Bank+of+China+(Hong+Kong)+Complex+City+University+of+Hong+Kong" target="_blank" rel="noopener">Open Google Maps</a>
+        <a class="btn ghost" href="https://maps.apple.com/?q=City+University+of+Hong+Kong&address=83+Tat+Chee+Avenue,+Kowloon+Tong,+Hong+Kong" target="_blank" rel="noopener">Apple Maps</a>
+      </div>
+    </div>
+    <div class="ways">
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div><div><h3>MTR (recommended)</h3><p>Kowloon Tong Station, <b>Exit C</b> to Festival Walk, then the CityU pedestrian subway. Follow steps 1–10 above.</p></div></div>
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 16V9l2-4h10l2 4v7M3 16h18v3H3zM7 19v2M17 19v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></div><div><h3>Taxi</h3><p>Ask for <b>City University of Hong Kong, Tat Chee Avenue</b> (香港城市大學 達之路). Walk to the Yeung Kin Man Academic Building entrance and continue from <b>step 4</b>.</p></div></div>
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><div><h3>Driving</h3><p>Park at the <b>Bank of China (Hong Kong) Complex car park</b>. Turn left, go straight to the end (swimming pool on your left) and take <b>Lift 20 to 9/F</b>.</p></div></div>
+    </div>
+  </div>
+  <div class="help">
+    <div>Lost on the way? Call the Faculty Lounge<br><b><a href="tel:+85234428138">+852 3442 8138</a></b></div>
+    <a class="btn ghost" style="flex:0 0 auto;padding:0 22px" href="./">Back to menu &amp; rundown</a>
+  </div>
+</section>
+</main>
+<footer>NEXX Innovation Alliance · Hong Kong Society of Artificial Intelligence and Innovation · Route photos taken on site; signs may change during campus works.</footer>
+
+<script>
+{
+const C={slate:'var(--slate)',cityu:'var(--cityu)',purple:'var(--purple)',red:'var(--red)',gold:'var(--gold)'};
+const ICON={
+ mtr:'<svg viewBox="0 0 200 160" fill="none" stroke="#e9eef2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><rect x="50" y="18" width="100" height="96" rx="18"/><path d="M50 70h100"/><rect x="66" y="32" width="68" height="26" rx="5"/><circle cx="74" cy="90" r="6"/><circle cx="126" cy="90" r="6"/><path d="M70 114l-14 26M130 114l14 26M40 140h120"/><text x="100" y="155" fill="#e9eef2" stroke="none" font-family="Archivo,sans-serif" font-weight="800" font-size="16" text-anchor="middle">EXIT C · FESTIVAL WALK</text></svg>',
+ subway:'<svg viewBox="0 0 200 160" fill="none" stroke="#e9eef2" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 120 L60 120 L60 100 L80 100 L80 80 L100 80 L100 60"/><path d="M100 60h80"/><path d="M118 40a40 40 0 0 1 62 0"/><path d="M164 60l14-10M164 60l14 10" /><text x="100" y="150" fill="#e9eef2" stroke="none" font-family="Archivo,sans-serif" font-weight="800" font-size="16" text-anchor="middle">LG1 · SHOP LG1-10 · SUBWAY</text></svg>'
+};
+const S=[
+ {lv:'MTR',f:'MTR',z:'slate',nm:'Exit C',t:'Kowloon Tong MTR, Exit C',zh:'九龍塘站 C 出口',d:'Follow the signs for Exit C (Festival Walk). Take the escalators up to LG2, then up to LG1.',dz:'按 C 出口（又一城）指示，乘扶手電梯上 LG2，再上 LG1。',look:'Signs: “Exit C · Festival Walk / City University”',icon:'mtr'},
+ {lv:'LG1',f:'LG1',z:'slate',nm:'Subway',t:'Festival Walk → CityU subway',zh:'又一城 LG1 → 城大行人隧道',d:'On LG1, take the escalator beside Shop LG1-10 (Cova) up into the CityU pedestrian subway and walk through it.',dz:'在 LG1 層 LG1-10 號舖（Cova）旁乘扶手電梯，經行人隧道前往城大。',look:'Shop LG1-10 · Cova',icon:'subway'},
+ {lv:'Campus',f:'3F',z:'cityu',nm:'Plaza',t:'Walk to Yeung Kin Man Academic Building',zh:'前往楊建文學術樓',d:'Leave the subway and walk straight across the plaza towards the big CityU building.',dz:'出隧道後直行，橫過廣場前往楊建文學術樓。',look:'“Innovating into the Future” sign in front',img:'plaza',x:50,y:57},
+ {lv:'3/F',f:'3F',z:'cityu',nm:'Entrance',t:'Enter through the red doors',zh:'經紅色圓窗門進入',d:'Go in through the main entrance under the CityU logo.',dz:'於 CityU 標誌下方的正門進入大樓。',look:'Red doors with round windows',img:'entrance',x:55,y:63},
+ {lv:'3/F',f:'3F',z:'cityu',nm:'Check-in',t:'Check in at the security counter',zh:'於保安櫃檯登記',d:'Visitors check in at the counter on the left (say you are attending the Gala Dinner at the Faculty Lounge), then pass through the gates.',dz:'訪客請先到左面保安櫃檯登記（出席教職員餐廳晚宴），再經閘機進入。',look:'Counter on the left, gates ahead',img:'gates',x:26,y:56,note:'Arriving with a group? Check in together to save time.'},
+ {lv:'3/F → 4/F',f:'4F',z:'cityu',nm:'Escalator',t:'Escalator up to 4/F',zh:'乘扶手電梯上 4 樓',d:'Take the escalator straight ahead up to the 4/F University Concourse.',dz:'乘前方扶手電梯上 4 樓大學道。',look:'Pink letter sign with “4F ↑”',img:'esc4f',x:57,y:22},
+ {lv:'4/F',f:'4F',z:'purple',nm:'Red doors',t:'Purple zone → through the red doors',zh:'紫區 → 穿過紅色門',d:'On 4/F head into the Purple zone, follow the lecture-theatre hallway to the end and pass through the red doors.',dz:'於 4 樓前往紫區，沿演講廳走廊走到盡頭，穿過紅色玻璃門。',look:'Red glass doors with round windows',img:'reddoors',x:17,y:60},
+ {lv:'4/F',f:'4F',z:'red',nm:'BOC',t:'Enter the BOC Complex (Red zone)',zh:'進入中國銀行(香港)綜合樓（紅區）',d:'You are now in the Bank of China (Hong Kong) Complex. Keep walking straight, past Lift 13.',dz:'你已進入中國銀行(香港)綜合樓，經過 13 號升降機繼續直行。',look:'“Bank of China (Hong Kong) Complex” sign · Pillar A',img:'boc',x:58,y:50,note:'Do not take Lift 13 — continue to Lift 20 at the far end.'},
+ {lv:'4/F',f:'4F',z:'red',nm:'Hallway',t:'Straight to the end of the hallway',zh:'沿走廊直行到底',d:'Walk to the far end of the corridor. The swimming pool is on your left; the lifts are at the end.',dz:'沿走廊直行到底，泳池在你左邊，升降機在走廊盡頭。',look:'Long corridor with notice boards and plants',img:'hallway',x:49,y:41},
+ {lv:'9/F',f:'9F',z:'gold',nm:'9/F Lounge',t:'Lift 20 to 9/F · Faculty Lounge',zh:'乘 20 號升降機到 9 樓教職員餐廳',d:'Take Lift 20 up to 9/F. Welcome to the Gala Dinner at the Faculty Lounge!',dz:'乘 20 號升降機到 9 樓，即達教職員餐廳晚宴會場。',look:'Lift 20 directory: 9 · Faculty Lounge',img:'lift20',x:28,y:21,note:'8/F is City Chinese Restaurant — our venue is 9/F, Faculty Lounge.',goal:true}
+];
+const $=id=>document.getElementById(id);
+let cur=0;
+
+$('stops').innerHTML=S.map((s,i)=>`<li><button class="stop${s.goal?' goal':''}" style="--seg:${C[s.z]}" data-i="${i}" type="button" aria-label="Step ${i+1}: ${s.t}"><span class="dot">${s.goal?'★':i+1}</span><span class="lv">${s.lv}</span><span class="nm">${s.nm}</span></button></li>`).join('');
+const stops=[...document.querySelectorAll('.stop')];
+// stops are inside li; give the line segment colour to li too
+document.querySelectorAll('#stops li').forEach((li,i)=>{li.style.display='contents';});
+
+const ph=$('ph');
+S.forEach((s,i)=>{ if(s.img){ const im=new Image(); im.src='assets/route/'+s.img+'.webp'; im.alt=s.t; im.decoding='async'; if(i>1) im.loading='lazy'; im.dataset.i=i; ph.insertBefore(im,$('target')); } });
+const imgs=[...ph.querySelectorAll('img')];
+
+function show(i,focus){
+  cur=Math.max(0,Math.min(S.length-1,i)); const s=S[cur];
+  stops.forEach((b,j)=>{b.classList.toggle('on',j===cur); b.setAttribute('aria-current',j===cur?'step':'false');});
+  const sc=$('stops'); if(sc.scrollWidth>sc.clientWidth){ const b=stops[cur]; sc.scrollTo({left:b.offsetLeft-sc.clientWidth/2+b.offsetWidth/2,behavior:focus?'smooth':'auto'}); }
+  imgs.forEach(im=>im.classList.toggle('on',+im.dataset.i===cur));
+  const il=$('illus'); il.classList.toggle('on',!s.img); if(!s.img) il.innerHTML=ICON[s.icon]||'';
+  const t=$('target'); t.classList.toggle('on',!!s.img); if(s.img){t.style.left=s.x+'%';t.style.top=s.y+'%';}
+  $('tagLv').textContent=s.lv;
+  const lk=$('look'); lk.textContent=''; if(s.look){ lk.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'; const sp=document.createElement('span'); sp.innerHTML='<b>Look for:</b> '; sp.append(s.look); lk.append(sp); }
+  $('info').style.setProperty('--seg',C[s.z]);
+  $('count').textContent=`STEP ${cur+1} OF ${S.length}`;
+  $('bigN').textContent=s.goal?'★':cur+1;
+  $('title').textContent=s.t; $('titleZh').textContent=s.zh;
+  $('desc').textContent=s.d; $('descZh').textContent=s.dz;
+  $('note').textContent=s.note||'';
+  document.querySelectorAll('#floors span').forEach(f=>f.classList.toggle('on',f.dataset.f===s.f));
+  $('prog').style.width=((cur+1)/S.length*100)+'%';
+  $('prev').disabled=cur===0; $('next').disabled=false;
+  $('next').firstChild.textContent = cur===S.length-1 ? 'Start again ' : 'Next ';
+  if(location.hash!=='#step-'+(cur+1)) history.replaceState(null,'','#step-'+(cur+1));
+}
+$('stops').addEventListener('click',e=>{const b=e.target.closest('.stop'); if(b) show(+b.dataset.i,true);});
+$('prev').addEventListener('click',()=>show(cur-1,true));
+$('next').addEventListener('click',()=>show(cur===S.length-1?0:cur+1,true));
+document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') show(cur+1,true); if(e.key==='ArrowLeft') show(cur-1,true); });
+let sx=null; ph.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
+ph.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) show(cur+(dx<0?1:-1),true); sx=null; });
+const m=/^#step-(\d+)$/.exec(location.hash); show(m?+m[1]-1:0,false);
+}
+</script>
+</body>
+</html>

@@ -335,7 +335,8 @@ function confirmationHtml_(row, k, updated) {
     '<tr><td style="padding:22px 28px;text-align:center">' +
     '<a href="' + esc(gcal) + '" style="display:inline-block;margin:4px;background:' + red + ';color:#fff;text-decoration:none;padding:11px 18px;border-radius:8px;font-weight:bold;font-size:14px">Add to Google Calendar</a>' +
     '<a href="' + base + 'assets/gala-dinner-2026.ics" style="display:inline-block;margin:4px;background:#fff;color:' + red + ';border:2px solid ' + red + ';text-decoration:none;padding:9px 16px;border-radius:8px;font-weight:bold;font-size:14px">Apple / Outlook Calendar</a>' +
-    '<div style="font-size:12px;color:' + soft + ';margin-top:8px">A calendar file (.ics) is also attached to this email.</div></td></tr>' +
+    '<div style="font-size:12px;color:' + soft + ';margin-top:8px">A calendar file (.ics) is also attached to this email.</div>' +
+    '<div style="margin-top:14px"><a href="' + base + 'directions.html" style="color:' + red + ';font-weight:bold;font-size:14px">Step-by-step directions to the Faculty Lounge (9/F, BOC Complex) →</a></div></td></tr>' +
     '<tr><td style="padding:0 28px 26px;text-align:center;font-size:13px;color:' + soft + '">Need to change your choice? Use your personal link:<br><a href="' + esc(link) + '" style="color:' + red + '">' + esc(link) + '</a></td></tr>' +
     '<tr><td style="background:' + red + ';color:#fff6e6;padding:14px 24px;font-size:12px;text-align:center">' + esc(CONFIG.SENDER_NAME) + '</td></tr>' +
     '</table></td></tr></table></div>';
