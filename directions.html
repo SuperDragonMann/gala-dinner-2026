@@ -50,7 +50,7 @@ header h1 span{display:block;font:400 clamp(17px,2vw,21px)/1.4 "Noto Sans HK",sa
 
 /* route line */
 .lineCard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px clamp(14px,2.5vw,28px) 18px;box-shadow:0 20px 40px -32px rgba(70,30,10,.5)}
-.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(10,minmax(0,1fr));position:relative}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));position:relative}
 .stop{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;padding:0 2px;background:none;border:0;font:inherit;color:inherit}
 .stop::before{content:"";position:absolute;top:15px;left:0;right:0;height:8px;background:var(--seg,#ccc)}
 #stops li:first-child .stop::before{left:50%}#stops li:last-child .stop::before{right:50%}
@@ -67,8 +67,8 @@ header h1 span{display:block;font:400 clamp(17px,2vw,21px)/1.4 "Noto Sans HK",sa
 /* viewer */
 .viewer{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:0;background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 26px 50px -34px rgba(70,30,10,.6);margin-top:22px}
 .ph{position:relative;background:#1c1512;aspect-ratio:4/5;overflow:hidden}
-.ph img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
-.ph img.on{opacity:1;transform:none}
+.ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transform:scale(1.04);transition:opacity .5s,transform .9s cubic-bezier(.2,.8,.2,1)}
+.ph>img.on{opacity:1;transform:none}
 .ph .illus{position:absolute;inset:0;display:none;place-items:center;background:linear-gradient(160deg,#3b4148,#20252a);color:#e9eef2}
 .ph .illus.on{display:grid}
 .ph .illus svg{width:min(70%,320px)}
@@ -81,6 +81,13 @@ header h1 span{display:block;font:400 clamp(17px,2vw,21px)/1.4 "Noto Sans HK",sa
 .look{position:absolute;left:14px;right:14px;bottom:14px;background:rgba(255,250,240,.94);color:var(--ink);border-radius:12px;padding:10px 14px;font-size:14px;display:flex;gap:10px;align-items:center;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
 .look svg{flex:none;width:20px;height:20px;stroke:var(--red);fill:none;stroke-width:2.2}
 .look:empty{display:none}
+.inset{position:absolute;right:14px;top:14px;width:30%;max-width:170px;aspect-ratio:3/4;border-radius:12px;overflow:hidden;border:3px solid #fff;box-shadow:0 12px 24px -10px rgba(0,0,0,.6);padding:0;cursor:zoom-in;display:none;background:#000;z-index:2}
+.inset img{width:100%;height:100%;object-fit:cover;object-position:30% 20%}
+.inset.on{display:block}
+.inset::after{content:"Tap to enlarge";position:absolute;left:0;right:0;bottom:0;background:rgba(0,0,0,.6);color:#fff;font-size:11px;padding:3px 0}
+.ph.zoom .inset{width:auto;max-width:none;inset:0;aspect-ratio:auto;border:0;border-radius:0;cursor:zoom-out}
+.ph.zoom .inset img{object-fit:contain;background:#111}
+.ph.zoom .inset::after{content:"Tap to close"}
 .info{display:flex;flex-direction:column;padding:clamp(22px,3vw,38px)}
 .count{font:800 13px Archivo,sans-serif;font-stretch:118%;letter-spacing:.14em;color:var(--soft)}
 .big{display:flex;gap:16px;align-items:flex-start;margin-top:14px}
@@ -155,7 +162,7 @@ footer a{color:#fff}
     <div class="chips">
       <span class="chip"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/><circle cx="9" cy="14" r=".6"/><circle cx="15" cy="14" r=".6"/></svg>From <b>Kowloon Tong MTR · Exit C</b></span>
       <span class="chip"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>About <b>12 min</b> walk</span>
-      <span class="chip"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9l2-2 2 2M10 15l2 2 2-2"/></svg>Take <b>Lift 20 → 9/F</b></span>
+      <span class="chip"><svg viewBox="0 0 24 24"><rect x="6" y="3" width="12" height="18" rx="2"/><path d="M10 9l2-2 2 2M10 15l2 2 2-2"/></svg>Take <b>Lift 19 / 20 → 9/F</b></span>
     </div>
   </div>
 </header>
@@ -179,6 +186,7 @@ footer a{color:#fff}
       <div class="illus" id="illus"></div>
       <span class="target" id="target"></span>
       <div class="tag"><span>Level</span><b id="tagLv"></b></div>
+      <button class="inset" id="inset" type="button" aria-label="Enlarge lift directory"><img alt="Lift directory: 9/F Faculty Lounge"></button>
       <div class="look" id="look"></div>
     </div>
     <div class="info" style="--seg:var(--red)" id="info">
@@ -208,9 +216,9 @@ footer a{color:#fff}
       </div>
     </div>
     <div class="ways">
-      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div><div><h3>MTR (recommended)</h3><p>Kowloon Tong Station, <b>Exit C</b> to Festival Walk, then the CityU pedestrian subway. Follow steps 1–10 above.</p></div></div>
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div><div><h3>MTR (recommended)</h3><p>Kowloon Tong Station, <b>Exit C</b> to Festival Walk, then the CityU pedestrian subway. Follow steps 1–13 above.</p></div></div>
       <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 16V9l2-4h10l2 4v7M3 16h18v3H3zM7 19v2M17 19v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></div><div><h3>Taxi</h3><p>Ask for <b>City University of Hong Kong, Tat Chee Avenue</b> (香港城市大學 達之路). Walk to the Yeung Kin Man Academic Building entrance and continue from <b>step 4</b>.</p></div></div>
-      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><div><h3>Driving</h3><p>Park at the <b>Bank of China (Hong Kong) Complex car park</b>. Turn left, go straight to the end (swimming pool on your left) and take <b>Lift 20 to 9/F</b>.</p></div></div>
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><div><h3>Driving</h3><p>Park at the <b>Bank of China (Hong Kong) Complex car park</b>. Turn left, go straight to the end (swimming pool on your left) and take <b>Lift 19 or 20 to 9/F</b>.</p></div></div>
     </div>
   </div>
   <div class="help">
@@ -230,15 +238,18 @@ const ICON={
 };
 const S=[
  {lv:'MTR',f:'MTR',z:'slate',nm:'Exit C',t:'Kowloon Tong MTR, Exit C',zh:'九龍塘站 C 出口',d:'Follow the signs for Exit C (Festival Walk). Take the escalators up to LG2, then up to LG1.',dz:'按 C 出口（又一城）指示，乘扶手電梯上 LG2，再上 LG1。',look:'Signs: “Exit C · Festival Walk / City University”',icon:'mtr'},
- {lv:'LG1',f:'LG1',z:'slate',nm:'Subway',t:'Festival Walk → CityU subway',zh:'又一城 LG1 → 城大行人隧道',d:'On LG1, take the escalator beside Shop LG1-10 (Cova) up into the CityU pedestrian subway and walk through it.',dz:'在 LG1 層 LG1-10 號舖（Cova）旁乘扶手電梯，經行人隧道前往城大。',look:'Shop LG1-10 · Cova',icon:'subway'},
+ {lv:'LG1',f:'LG1',z:'slate',nm:'Cova',t:'Festival Walk LG1 · escalator beside Cova',zh:'又一城 LG1 · Cova 旁扶手電梯',d:'On LG1, find Cova café (Shop LG1-10). Take the escalator right beside it, signposted “Tat Chee Avenue · City University”, then walk through the pedestrian subway.',dz:'在 LG1 層找到 Cova 咖啡店（LG1-10），乘旁邊往「達之路 · 城市大學」的扶手電梯，再穿過行人隧道。',look:'Cova café · sign “← Tat Chee Avenue / City University”',img:'cova',x:27,y:33},
  {lv:'Campus',f:'3F',z:'cityu',nm:'Plaza',t:'Walk to Yeung Kin Man Academic Building',zh:'前往楊建文學術樓',d:'Leave the subway and walk straight across the plaza towards the big CityU building.',dz:'出隧道後直行，橫過廣場前往楊建文學術樓。',look:'“Innovating into the Future” sign in front',img:'plaza',x:50,y:57},
  {lv:'3/F',f:'3F',z:'cityu',nm:'Entrance',t:'Enter through the red doors',zh:'經紅色圓窗門進入',d:'Go in through the main entrance under the CityU logo.',dz:'於 CityU 標誌下方的正門進入大樓。',look:'Red doors with round windows',img:'entrance',x:55,y:63},
  {lv:'3/F',f:'3F',z:'cityu',nm:'Check-in',t:'Check in at the security counter',zh:'於保安櫃檯登記',d:'Visitors check in at the counter on the left (say you are attending the Gala Dinner at the Faculty Lounge), then pass through the gates.',dz:'訪客請先到左面保安櫃檯登記（出席教職員餐廳晚宴），再經閘機進入。',look:'Counter on the left, gates ahead',img:'gates',x:26,y:56,note:'Arriving with a group? Check in together to save time.'},
  {lv:'3/F → 4/F',f:'4F',z:'cityu',nm:'Escalator',t:'Escalator up to 4/F',zh:'乘扶手電梯上 4 樓',d:'Take the escalator straight ahead up to the 4/F University Concourse.',dz:'乘前方扶手電梯上 4 樓大學道。',look:'Pink letter sign with “4F ↑”',img:'esc4f',x:57,y:22},
- {lv:'4/F',f:'4F',z:'purple',nm:'Red doors',t:'Purple zone → through the red doors',zh:'紫區 → 穿過紅色門',d:'On 4/F head into the Purple zone, follow the lecture-theatre hallway to the end and pass through the red doors.',dz:'於 4 樓前往紫區，沿演講廳走廊走到盡頭，穿過紅色玻璃門。',look:'Red glass doors with round windows',img:'reddoors',x:17,y:60},
- {lv:'4/F',f:'4F',z:'red',nm:'BOC',t:'Enter the BOC Complex (Red zone)',zh:'進入中國銀行(香港)綜合樓（紅區）',d:'You are now in the Bank of China (Hong Kong) Complex. Keep walking straight, past Lift 13.',dz:'你已進入中國銀行(香港)綜合樓，經過 13 號升降機繼續直行。',look:'“Bank of China (Hong Kong) Complex” sign · Pillar A',img:'boc',x:58,y:50,note:'Do not take Lift 13 — continue to Lift 20 at the far end.'},
- {lv:'4/F',f:'4F',z:'red',nm:'Hallway',t:'Straight to the end of the hallway',zh:'沿走廊直行到底',d:'Walk to the far end of the corridor. The swimming pool is on your left; the lifts are at the end.',dz:'沿走廊直行到底，泳池在你左邊，升降機在走廊盡頭。',look:'Long corridor with notice boards and plants',img:'hallway',x:49,y:41},
- {lv:'9/F',f:'9F',z:'gold',nm:'9/F Lounge',t:'Lift 20 to 9/F · Faculty Lounge',zh:'乘 20 號升降機到 9 樓教職員餐廳',d:'Take Lift 20 up to 9/F. Welcome to the Gala Dinner at the Faculty Lounge!',dz:'乘 20 號升降機到 9 樓，即達教職員餐廳晚宴會場。',look:'Lift 20 directory: 9 · Faculty Lounge',img:'lift20',x:28,y:21,note:'8/F is City Chinese Restaurant — our venue is 9/F, Faculty Lounge.',goal:true}
+ {lv:'4/F',f:'4F',z:'purple',nm:'Follow “C”',t:'Follow sign C · BOC down the hallway',zh:'跟隨「C · BOC」指示沿走廊前行',d:'At the top of the escalator, follow the pillar sign “C” (BOC) straight ahead along the lecture-theatre hallway, past the Sze Chi Ching Lecture Theatre.',dz:'上到 4 樓後，跟隨柱上「C」（中銀綜合樓）指示，沿演講廳走廊直行，經過施子清伉儷演講廳。',look:'Yellow arrow + maroon “C · BOC” sign on the pillar',img:'lthall',x:67,y:19},
+ {lv:'4/F',f:'4F',z:'purple',nm:'Red doors',t:'Through the red doors',zh:'穿過紅色門',d:'At the end of the lecture-theatre hallway, pass through the red glass doors.',dz:'走到演講廳走廊盡頭，穿過紅色玻璃門。',look:'Red glass doors with round windows',img:'reddoors',x:17,y:60},
+ {lv:'4/F',f:'4F',z:'red',nm:'BOC',t:'Enter the BOC Complex (Red zone)',zh:'進入中國銀行(香港)綜合樓（紅區）',d:'You are now in the Bank of China (Hong Kong) Complex. Keep walking straight, past Lift 13.',dz:'你已進入中國銀行(香港)綜合樓，經過 13 號升降機繼續直行。',look:'“Bank of China (Hong Kong) Complex” sign · Pillar A',img:'boc',x:58,y:50,note:'Do not take Lift 13 — continue to Lifts 19 / 20 further along.'},
+ {lv:'4/F',f:'4F',z:'red',nm:'Hallway',t:'Straight along the hallway',zh:'沿走廊直行',d:'Walk along the corridor. The swimming pool is on your left; just after the Hu Fa Kuang Sports Centre, the lifts are on your right.',dz:'沿走廊直行，泳池在左邊；過了胡法光體育中心，升降機在右手邊。',look:'Long corridor with notice boards and plants',img:'hallway',x:49,y:41},
+ {lv:'4/F → 9/F',f:'9F',z:'red',nm:'Lift 19/20',t:'Lift 19 or 20 up to 9/F',zh:'乘 19 或 20 號升降機到 9 樓',d:'At the BOC Complex lift lobby, take Lift 19 or 20 up to 9/F (Faculty Lounge).',dz:'於中銀綜合樓升降機大堂，乘 19 或 20 號升降機到 9 樓（教職員餐廳）。',look:'Lifts 20 & 19 · directory shows “9 · Faculty Lounge”',img:'lifts',x:20,y:60,inset:'lift20',note:'Press 9 — 8/F is City Chinese Restaurant, not our venue.'},
+ {lv:'9/F',f:'9F',z:'gold',nm:'Lounge',t:'Faculty Lounge reception',zh:'教職員餐廳接待處',d:'Step out on 9/F into the Faculty Lounge lobby. Our team will welcome you at the reception desk.',dz:'於 9 樓步出升降機即到教職員餐廳大堂，工作人員會在接待處迎接你。',look:'Reception desk with “Welcome to Faculty Lounge” sign',img:'lobby',x:21,y:52},
+ {lv:'9/F',f:'9F',z:'gold',nm:'Gala Dinner',t:'You have arrived · Gala Dinner',zh:'已到達 · 晚宴會場',d:'The Gala Dinner is held in this dining hall. Reception opens at 6:00pm — enjoy the evening!',dz:'晚宴於此餐廳舉行，6:00pm 開始接待，祝你有一個愉快的晚上！',look:'Gala Dinner dining hall, 9/F Faculty Lounge',img:'venue',x:50,y:62,goal:true}
 ];
 const $=id=>document.getElementById(id);
 let cur=0;
@@ -260,6 +271,7 @@ function show(i,focus){
   const il=$('illus'); il.classList.toggle('on',!s.img); if(!s.img) il.innerHTML=ICON[s.icon]||'';
   const t=$('target'); t.classList.toggle('on',!!s.img); if(s.img){t.style.left=s.x+'%';t.style.top=s.y+'%';}
   $('tagLv').textContent=s.lv;
+  const ins=$('inset'); ph.classList.remove('zoom'); ins.classList.toggle('on',!!s.inset); if(s.inset) ins.firstElementChild.src='assets/route/'+s.inset+'.webp';
   const lk=$('look'); lk.textContent=''; if(s.look){ lk.innerHTML='<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>'; const sp=document.createElement('span'); sp.innerHTML='<b>Look for:</b> '; sp.append(s.look); lk.append(sp); }
   $('info').style.setProperty('--seg',C[s.z]);
   $('count').textContent=`STEP ${cur+1} OF ${S.length}`;
@@ -274,12 +286,15 @@ function show(i,focus){
   if(location.hash!=='#step-'+(cur+1)) history.replaceState(null,'','#step-'+(cur+1));
 }
 $('stops').addEventListener('click',e=>{const b=e.target.closest('.stop'); if(b) show(+b.dataset.i,true);});
+$('inset').addEventListener('click',()=>ph.classList.toggle('zoom'));
 $('prev').addEventListener('click',()=>show(cur-1,true));
 $('next').addEventListener('click',()=>show(cur===S.length-1?0:cur+1,true));
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') show(cur+1,true); if(e.key==='ArrowLeft') show(cur-1,true); });
 let sx=null; ph.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
 ph.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) show(cur+(dx<0?1:-1),true); sx=null; });
-const m=/^#step-(\d+)$/.exec(location.hash); show(m?+m[1]-1:0,false);
+const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash); return m?+m[1]-1:null;};
+window.addEventListener('hashchange',()=>{const i=fromHash(); if(i!=null&&i!==cur) show(i,true);});
+show(fromHash()??0,false);
 }
 </script>
 </body>
