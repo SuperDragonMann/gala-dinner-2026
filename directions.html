@@ -98,10 +98,21 @@ header h1 span{display:block;font:400 clamp(17px,2vw,21px)/1.4 "Noto Sans HK",sa
 .descz{margin:8px 0 0;font-size:15px;color:var(--soft)}
 .note{margin-top:16px;background:#fff3df;border-left:4px solid var(--gold);border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px}
 .note:empty{display:none}
-.floors{display:flex;gap:6px;margin-top:auto;padding-top:24px;align-items:flex-end}
-.floors span{flex:1;text-align:center;font:800 13px Archivo,sans-serif;font-stretch:112%;padding:9px 0;border-radius:8px;background:#efe3cc;color:#9a8a7a;transition:all .3s}
-.floors span.on{background:var(--ink);color:#fff}
-.floors span.goal.on{background:var(--gold)}
+.areas{margin-top:auto;padding-top:22px}
+.areas-h{font:800 12px Archivo,sans-serif;font-stretch:115%;letter-spacing:.08em;color:var(--soft);margin-bottom:8px}
+.areas-h span{font:400 12px "Noto Sans HK",sans-serif;letter-spacing:0}
+.floors{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px;position:relative}
+.floors button{position:relative;text-align:left;border:0;cursor:pointer;padding:8px 9px 9px;border-radius:10px;background:#efe3cc;color:#7d6d5f;font-family:inherit;transition:background .25s,color .25s,transform .15s;min-height:72px}
+.floors button:hover{background:#e7d6b8}
+.floors button:active{transform:scale(.97)}
+.floors button:focus-visible{outline:3px solid rgba(178,53,31,.45);outline-offset:2px}
+.floors button+button::before{content:"›";position:absolute;left:-6px;top:50%;transform:translate(-50%,-50%);font-size:14px;color:#b9a68c;z-index:1}
+.floors small{display:block;font:800 10.5px Archivo,sans-serif;font-stretch:112%;letter-spacing:.04em;opacity:.85}
+.floors b{display:block;font-size:12.5px;line-height:1.25;margin-top:3px}
+.floors i{display:block;font-style:normal;font-size:11.5px;margin-top:1px;opacity:.85}
+.floors button.on{background:var(--ink);color:#fff}
+.floors button.done{background:#e3dccd;color:#5f6b5a}
+.floors button.goal.on{background:var(--gold)}
 .floors em{font-style:normal;font-size:12px;color:var(--soft);margin-right:4px;align-self:center;white-space:nowrap}
 .nav{display:flex;gap:10px;margin-top:16px}
 .btn{flex:1;min-height:52px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 16px "Noto Sans HK",sans-serif;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;transition:background .2s,transform .15s}
@@ -140,7 +151,6 @@ footer a{color:#fff}
   .info{padding-top:14px}
   .info .nav{order:-2;margin:0 0 6px}
   .info .prog{order:-1;margin:0 0 18px}
-  .floors{padding-top:20px}
   .two{grid-template-columns:1fr}
 }
 @media(max-width:760px){
@@ -148,7 +158,10 @@ footer a{color:#fff}
   .legend{gap:6px 14px;font-size:12.5px}
   .stop{scroll-snap-align:center}
   .logos img{height:32px}
-  .floors em{display:none}
+  .floors{grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:128px;gap:8px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px;scrollbar-width:none}
+  .floors::-webkit-scrollbar{display:none}
+  .floors button{scroll-snap-align:start;min-height:76px}
+  .floors button+button::before{display:none}
   .mapCard iframe{height:280px}
 }
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
@@ -200,7 +213,14 @@ footer a{color:#fff}
       <p class="desc" id="desc"></p>
       <p class="descz" id="descZh"></p>
       <div class="note" id="note"></div>
-      <div class="floors" id="floors"><em>Floor</em><span data-f="MTR">MTR</span><span data-f="LG1">LG1</span><span data-f="3F">3/F</span><span data-f="4F">4/F</span><span data-f="9F" class="goal">9/F</span></div>
+      <div class="areas"><div class="areas-h">Where you are · 所在位置 <span>(tap an area to jump there)</span></div>
+      <div class="floors" id="floors">
+        <button type="button" data-f="MTR" data-go="0"><small>1 · MTR</small><b>Kowloon Tong Station</b><i>九龍塘站</i></button>
+        <button type="button" data-f="LG1" data-go="1"><small>2 · LG1</small><b>Festival Walk</b><i>又一城</i></button>
+        <button type="button" data-f="3F" data-go="2"><small>3 · Campus 3/F</small><b>CityU entrance</b><i>城大入口</i></button>
+        <button type="button" data-f="4F" data-go="5"><small>4 · CityU 4/F</small><b>To BOC Complex</b><i>往中銀綜合樓</i></button>
+        <button type="button" data-f="9F" data-go="12" class="goal"><small>5 · BOC 9/F</small><b>Faculty Lounge</b><i>教職員餐廳</i></button>
+      </div></div>
       <div class="prog"><b id="prog"></b></div>
       <div class="nav">
         <button class="btn ghost" id="prev" type="button"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg>Back</button>
@@ -285,7 +305,9 @@ function show(i,focus){
   $('title').textContent=s.t; $('titleZh').textContent=s.zh;
   $('desc').textContent=s.d; $('descZh').textContent=s.dz;
   $('note').textContent=s.note||'';
-  document.querySelectorAll('#floors span').forEach(f=>f.classList.toggle('on',f.dataset.f===s.f));
+  const order=['MTR','LG1','3F','4F','9F'], ci=order.indexOf(s.f);
+  document.querySelectorAll('#floors button').forEach(f=>{const k=order.indexOf(f.dataset.f); f.classList.toggle('on',k===ci); f.classList.toggle('done',k<ci); f.setAttribute('aria-current',k===ci?'location':'false');});
+  const fl=$('floors'), fb=fl.querySelector('button.on'); if(fb&&fl.scrollWidth>fl.clientWidth) fl.scrollTo({left:fb.offsetLeft-12,behavior:'smooth'});
   $('prog').style.width=((cur+1)/S.length*100)+'%';
   $('prev').disabled=cur===0; $('next').disabled=false;
   $('next').firstChild.textContent = cur===S.length-1 ? 'Start again ' : 'Next ';
@@ -293,6 +315,7 @@ function show(i,focus){
 }
 $('stops').addEventListener('click',e=>{const b=e.target.closest('.stop'); if(b) show(+b.dataset.i,true);});
 $('inset').addEventListener('click',()=>ph.classList.toggle('zoom'));
+$('floors').addEventListener('click',e=>{const b=e.target.closest('button[data-go]'); if(b) show(+b.dataset.go,true);});
 $('prev').addEventListener('click',()=>show(cur-1,true));
 $('next').addEventListener('click',()=>show(cur===S.length-1?0:cur+1,true));
 document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) return; if(e.key==='ArrowRight') show(cur+1,true); if(e.key==='ArrowLeft') show(cur-1,true); });
