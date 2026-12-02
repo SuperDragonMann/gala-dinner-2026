@@ -50,7 +50,7 @@ header h1 span{display:block;font:400 clamp(17px,2vw,21px)/1.4 "Noto Sans HK",sa
 
 /* route line */
 .lineCard{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:26px clamp(14px,2.5vw,28px) 18px;box-shadow:0 20px 40px -32px rgba(70,30,10,.5)}
-.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(13,minmax(0,1fr));position:relative}
+.stops{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(14,minmax(0,1fr));position:relative}
 .stop{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;cursor:pointer;padding:0 2px;background:none;border:0;font:inherit;color:inherit}
 .stop::before{content:"";position:absolute;top:15px;left:0;right:0;height:8px;background:var(--seg,#ccc)}
 #stops li:first-child .stop::before{left:50%}#stops li:last-child .stop::before{right:50%}
@@ -220,9 +220,9 @@ footer a{color:#fff}
       </div>
     </div>
     <div class="ways">
-      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div><div><h3>MTR (recommended)</h3><p>Kowloon Tong Station, <b>Exit C</b> to Festival Walk, then the CityU pedestrian subway. Follow steps 1–13 above.</p></div></div>
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div><div><h3>MTR (recommended)</h3><p>Kowloon Tong Station, <b>Exit C</b> to Festival Walk, then the CityU pedestrian subway. Follow steps 1–14 above.</p></div></div>
       <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 16V9l2-4h10l2 4v7M3 16h18v3H3zM7 19v2M17 19v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></div><div><h3>Taxi</h3><p>Ask for <b>City University of Hong Kong, Tat Chee Avenue</b> (香港城市大學 達之路). Walk to the Yeung Kin Man Academic Building entrance and continue from <b>step 4</b>.</p></div></div>
-      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><div><h3>Driving</h3><p>Park at the <b>Bank of China (Hong Kong) Complex car park</b>. Turn left, go straight to the end (swimming pool on your left) and take <b>Lift 19 or 20 to 9/F</b>.</p></div></div>
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><div><h3>Driving</h3><p>Park at the <b>Bank of China (Hong Kong) Complex car park</b>. Turn left, go straight to the end past the swimming pool on your left and take <b>Lift 19 or 20 to 9/F</b>.</p></div></div>
     </div>
   </div>
   <div class="help">
@@ -250,7 +250,8 @@ const S=[
  {lv:'4/F',f:'4F',z:'purple',nm:'Follow “C”',t:'Follow sign C · BOC down the hallway',zh:'跟隨「C · BOC」指示沿走廊前行',d:'At the top of the escalator, follow the pillar sign “C” (BOC) straight ahead along the lecture-theatre hallway, past the Sze Chi Ching Lecture Theatre.',dz:'上到 4 樓後，跟隨柱上「C」（中銀綜合樓）指示，沿演講廳走廊直行，經過施子清伉儷演講廳。',look:'Yellow arrow + maroon “C · BOC” sign on the pillar',img:'lthall',x:67,y:19},
  {lv:'4/F',f:'4F',z:'purple',nm:'Red doors',t:'Through the red doors',zh:'穿過紅色門',d:'At the end of the lecture-theatre hallway, pass through the red glass doors.',dz:'走到演講廳走廊盡頭，穿過紅色玻璃門。',look:'Red glass doors with round windows',img:'reddoors',x:17,y:60},
  {lv:'4/F',f:'4F',z:'red',nm:'BOC',t:'Enter the BOC Complex (Red zone)',zh:'進入中國銀行(香港)綜合樓（紅區）',d:'You are now in the Bank of China (Hong Kong) Complex. Keep walking straight, past Lift 13.',dz:'你已進入中國銀行(香港)綜合樓，經過 13 號升降機繼續直行。',look:'“Bank of China (Hong Kong) Complex” sign · Pillar A',img:'boc',x:58,y:50,note:'Do not take Lift 13 — continue to Lifts 19 / 20 further along.'},
- {lv:'4/F',f:'4F',z:'red',nm:'Hallway',t:'Straight along the hallway',zh:'沿走廊直行',d:'Walk along the corridor. The swimming pool is on your left; just after the Hu Fa Kuang Sports Centre, the lifts are on your right.',dz:'沿走廊直行，泳池在左邊；過了胡法光體育中心，升降機在右手邊。',look:'Long corridor with notice boards and plants',img:'hallway',x:49,y:41},
+ {lv:'4/F',f:'4F',z:'red',nm:'Hallway',t:'Straight along the hallway',zh:'沿走廊直行',d:'Walk straight along the BOC Complex corridor to the far end, where it opens out to the swimming pool.',dz:'沿中銀綜合樓走廊一直走到盡頭，前面便是泳池。',look:'Long corridor with notice boards and plants',img:'hallway',x:49,y:41},
+ {lv:'4/F',f:'4F',z:'red',nm:'Pool walk',t:'Walk past the outdoor pool',zh:'沿室外泳池旁直行',d:'Continue outside along the covered walkway: the outdoor swimming pool is on your left and the Hu Fa Kuang Sports Centre on your right. Keep walking to the far end, on the other side of the pool.',dz:'沿有蓋走道繼續直行：室外泳池在你左邊，胡法光體育中心在右邊，一直走到泳池另一端的盡頭。',look:'Swimming pool on the left · “Hu Fa Kuang Sports Centre” on the right',img:'pool',x:47,y:47,note:'The BOC Complex lift lobby (Lifts 19 & 20) is at the far end of this walkway.'},
  {lv:'4/F → 9/F',f:'9F',z:'red',nm:'Lift 19/20',t:'Lift 19 or 20 up to 9/F',zh:'乘 19 或 20 號升降機到 9 樓',d:'At the BOC Complex lift lobby, take Lift 19 or 20 up to 9/F (Faculty Lounge).',dz:'於中銀綜合樓升降機大堂，乘 19 或 20 號升降機到 9 樓（教職員餐廳）。',look:'Lifts 20 & 19 · directory shows “9 · Faculty Lounge”',img:'lifts',x:20,y:60,inset:'lift20',note:'Press 9 — 8/F is City Chinese Restaurant, not our venue.'},
  {lv:'9/F',f:'9F',z:'gold',nm:'Lounge',t:'Faculty Lounge reception',zh:'教職員餐廳接待處',d:'Step out on 9/F into the Faculty Lounge lobby. Our team will welcome you at the reception desk.',dz:'於 9 樓步出升降機即到教職員餐廳大堂，工作人員會在接待處迎接你。',look:'Reception desk with “Welcome to Faculty Lounge” sign',img:'lobby',x:21,y:52},
  {lv:'9/F',f:'9F',z:'gold',nm:'Gala Dinner',t:'You have arrived · Gala Dinner',zh:'已到達 · 晚宴會場',d:'The Gala Dinner is held in this dining hall. Reception opens at 6:00pm — enjoy the evening!',dz:'晚宴於此餐廳舉行，6:00pm 開始接待，祝你有一個愉快的晚上！',look:'Gala Dinner dining hall, 9/F Faculty Lounge',img:'venue',x:50,y:62,goal:true}
