@@ -127,6 +127,7 @@ header h1 span{display:block;font:400 clamp(17px,2vw,21px)/1.4 "Noto Sans HK",sa
 .way h3{font:800 17px Archivo,sans-serif;font-stretch:110%}
 .way p{margin:4px 0 0;font-size:14.5px;color:var(--soft)}
 .way p b{color:var(--ink)}
+.way p a{color:var(--red);font-weight:700}
 .help{display:flex;gap:14px;align-items:center;flex-wrap:wrap;justify-content:space-between;background:var(--ink);color:#fff6e6;border-radius:16px;padding:18px 20px;margin-top:22px}
 .help b{font:800 22px Archivo,sans-serif;font-stretch:112%;color:#fff}
 .help a{color:#fff;font-weight:700}
@@ -221,8 +222,8 @@ footer a{color:#fff}
     </div>
     <div class="ways">
       <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="5" y="3" width="14" height="14" rx="3"/><path d="M5 11h14M8 21l2-4M16 21l-2-4"/></svg></div><div><h3>MTR (recommended)</h3><p>Kowloon Tong Station, <b>Exit C</b> to Festival Walk, then the CityU pedestrian subway. Follow steps 1–14 above.</p></div></div>
-      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 16V9l2-4h10l2 4v7M3 16h18v3H3zM7 19v2M17 19v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></div><div><h3>Taxi</h3><p>Ask for <b>City University of Hong Kong, Tat Chee Avenue</b> (香港城市大學 達之路). Walk to the Yeung Kin Man Academic Building entrance and continue from <b>step 4</b>.</p></div></div>
-      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><div><h3>Driving</h3><p>Park at the <b>Bank of China (Hong Kong) Complex car park</b>. Turn left, go straight to the end past the swimming pool on your left and take <b>Lift 19 or 20 to 9/F</b>.</p></div></div>
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 16V9l2-4h10l2 4v7M3 16h18v3H3zM7 19v2M17 19v2"/><circle cx="7.5" cy="13" r="1"/><circle cx="16.5" cy="13" r="1"/></svg></div><div><h3>Taxi</h3><p>Ask to be dropped at <b>Lau Ming Wai Academic Building, CityU, Tat Chee Avenue</b> (香港城市大學 劉鳴煒學術樓, 達之路). This is Gathering Point <b>“E”</b>. From there, follow the campus pillar signs for <b>“C · BOC”</b> to the Bank of China (Hong Kong) Complex, then continue from <a href="#step-10" data-step="10">step 10</a>. Not sure where to go? Ask the security counter, or call the number below.</p></div></div>
+      <div class="way"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg></div><div><h3>Driving</h3><p>Park at <b>Festival Walk car park</b> (又一城停車場, 80 Tat Chee Avenue), take the lift up to <b>Level LG1</b>, and walk to CityU from <a href="#step-2" data-step="2">step 2</a> (escalator beside Cova). About 10 minutes on foot to the Faculty Lounge.</p></div></div>
     </div>
   </div>
   <div class="help">
@@ -298,6 +299,7 @@ document.addEventListener('keydown',e=>{ if(e.target.closest('input,textarea')) 
 let sx=null; ph.addEventListener('touchstart',e=>{sx=e.touches[0].clientX;},{passive:true});
 ph.addEventListener('touchend',e=>{ if(sx==null) return; const dx=e.changedTouches[0].clientX-sx; if(Math.abs(dx)>40) show(cur+(dx<0?1:-1),true); sx=null; });
 const fromHash=()=>{const m=/^#step-(\d+)$/.exec(location.hash); return m?+m[1]-1:null;};
+document.querySelectorAll('a[data-step]').forEach(a=>a.addEventListener('click',e=>{e.preventDefault(); show(+a.dataset.step-1,true); document.getElementById('viewer').scrollIntoView({behavior:'smooth',block:'start'});}));
 window.addEventListener('hashchange',()=>{const i=fromHash(); if(i!=null&&i!==cur) show(i,true);});
 show(fromHash()??0,false);
 }
