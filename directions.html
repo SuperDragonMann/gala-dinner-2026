@@ -411,7 +411,7 @@ show(fromHash()??0,false);
 </script>
 <div class="qrm" id="qrm" role="dialog" aria-modal="true" aria-labelledby="qrm-t" hidden>
   <div class="qrm-card">
-    <div class="qrm-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="14" height="14" rx="2"/><rect x="28" y="6" width="14" height="14" rx="2"/><rect x="6" y="28" width="14" height="14" rx="2"/><path d="M28 28h5v5h-5zM37 28h5M28 37v5M33 37h4v5M42 33v9"/><rect x="11" y="11" width="4" height="4"/><rect x="33" y="11" width="4" height="4"/><rect x="11" y="33" width="4" height="4"/></svg></div>
+    <div class="qrm-ask" id="qrm-ask"><div class="qrm-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="14" height="14" rx="2"/><rect x="28" y="6" width="14" height="14" rx="2"/><rect x="6" y="28" width="14" height="14" rx="2"/><path d="M28 28h5v5h-5zM37 28h5M28 37v5M33 37h4v5M42 33v9"/><rect x="11" y="11" width="4" height="4"/><rect x="33" y="11" width="4" height="4"/><rect x="11" y="33" width="4" height="4"/></svg></div>
     <div class="qrm-k">BEFORE YOU START · 開始前</div>
     <h2 id="qrm-t">Have you received your CityU QR code email?</h2>
     <p class="qrm-zh">你是否已收到城大發出、附有 QR 碼連結的電郵？</p>
@@ -424,7 +424,19 @@ show(fromHash()??0,false);
     <div class="qrm-btns">
       <button type="button" class="qrm-yes" id="qrm-yes">Yes, I have it · 已收到</button>
       <button type="button" class="qrm-no" id="qrm-no">Not yet · 未收到</button>
+    </div></div>
+    <div class="qrm-ok" id="qrm-ok" hidden>
+      <div class="qrm-badge" aria-hidden="true"><svg viewBox="0 0 48 48"><path d="M13 25l8 8 15-17"/></svg></div>
+      <div class="qrm-k">YOU'RE ALL SET · 準備就緒</div>
+      <h2>Congrats! You can start your journey to the Gala Dinner at CityU</h2>
+      <p class="qrm-zh">恭喜！你可以出發前往城大晚宴了</p>
+      <p class="qrm-zh2">Keep the QR code email handy to scan in at the gates. 入閘時請出示 QR 碼。</p>
+      <div class="qrm-btns">
+        <a class="qrm-yes qrm-go" id="qrm-go" href="directions.html#step-1">Start my journey → 出發</a>
+        <button type="button" class="qrm-no" id="qrm-later">Stay on this page</button>
+      </div>
     </div>
+    <canvas class="qrm-fx" id="qrm-fx" aria-hidden="true"></canvas>
     <button type="button" class="qrm-x" id="qrm-x" aria-label="Close">×</button>
   </div>
 </div>
@@ -449,7 +461,16 @@ show(fromHash()??0,false);
 .qrm-btns button{min-height:50px;border-radius:12px;font:700 16px "Noto Sans HK",sans-serif;cursor:pointer;border:2px solid #b2351f}
 .qrm-yes{background:#b2351f;color:#fff}.qrm-yes:hover{background:#8f2915}
 .qrm-no{background:#fff;color:#b2351f}
-.qrm-x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;font-size:26px;color:#6b5a4e;cursor:pointer;border-radius:50%}
+.qrm-go{display:grid;place-items:center;text-decoration:none;min-height:50px;border-radius:12px;font:700 16px "Noto Sans HK",sans-serif;border:2px solid #b2351f}
+.qrm-ok{animation:qrmP .5s cubic-bezier(.3,1.5,.5,1)}
+.qrm-ok[hidden],.qrm-ask[hidden]{display:none}
+.qrm-badge{width:78px;height:78px;margin:4px auto 12px;border-radius:50%;background:#3e5a3b;display:grid;place-items:center;box-shadow:0 0 0 8px rgba(62,90,59,.15);animation:qrmS .6s cubic-bezier(.3,1.7,.5,1)}
+.qrm-badge svg{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:4.5;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:40;stroke-dashoffset:40;animation:qrmD .5s .3s ease-out forwards}
+@keyframes qrmS{from{transform:scale(0) rotate(-30deg)}}
+@keyframes qrmD{to{stroke-dashoffset:0}}
+.qrm-ok h2{color:#3e5a3b}
+.qrm-fx{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;border-radius:20px}
+.qrm-x{position:absolute;z-index:2;right:10px;top:10px;width:40px;height:40px;border:0;background:none;font-size:26px;color:#6b5a4e;cursor:pointer;border-radius:50%}
 .qrm-x:hover{background:#f1e6d2}
 .qrm button:focus-visible{outline:3px solid rgba(178,53,31,.45);outline-offset:2px}
 @media(prefers-reduced-motion:reduce){.qrm,.qrm-card,.qrm-ic{animation:none}}
@@ -460,7 +481,24 @@ const m=document.getElementById('qrm'), K='gala26-qr-ok';
 let seen=false; try{seen=sessionStorage.getItem(K)==='1'||localStorage.getItem(K)==='1';}catch(e){}
 const close=(ok)=>{m.hidden=true; document.body.style.overflow=''; try{(ok?localStorage:sessionStorage).setItem(K,'1');}catch(e){}};
 if(!seen){ m.hidden=false; document.body.style.overflow='hidden'; setTimeout(()=>document.getElementById('qrm-yes').focus(),300); }
-document.getElementById('qrm-yes').onclick=()=>close(true);
+document.getElementById('qrm-yes').onclick=()=>{ try{localStorage.setItem(K,'1');}catch(e){}
+  document.getElementById('qrm-ask').hidden=true; document.getElementById('qrm-ok').hidden=false; setTimeout(()=>document.getElementById('qrm-go').focus(),200); qrmBurst(); };
+document.getElementById('qrm-later').onclick=()=>close(true);
+const onDir=/directions\.html/.test(location.pathname);
+const go=document.getElementById('qrm-go');
+if(onDir){ go.addEventListener('click',e=>{ e.preventDefault(); close(true); const b=document.querySelector('.stop[data-i="0"]'); if(b) b.click(); const r=document.getElementById('h-route'); if(r) r.scrollIntoView({behavior:'smooth',block:'start'}); }); document.getElementById('qrm-later').textContent='Close'; }
+function qrmBurst(){
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+  const cv=document.getElementById('qrm-fx'), card=cv.parentElement, ctx=cv.getContext('2d'), dpr=Math.min(devicePixelRatio||1,2);
+  const W=card.clientWidth, H=card.clientHeight; cv.width=W*dpr; cv.height=H*dpr; ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols=['#b2351f','#c9973a','#3e5a3b','#ffd36b','#ff9fd0','#7fd1a1'];
+  const P=Array.from({length:110},(_,i)=>({x:W/2,y:H*.2,vx:(Math.random()-.5)*12,vy:-Math.random()*9-3,s:4+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.35,c:cols[i%cols.length],st:Math.random()<.25}));
+  let t=0;(function tick(){ ctx.clearRect(0,0,W,H); t++;
+    P.forEach(p=>{p.vy+=.28;p.vx*=.985;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.max(0,1-t/120);ctx.fillStyle=p.c;
+      if(p.st){ctx.beginPath();for(let k=0;k<5;k++){const a=k*1.2566-1.5708;ctx.lineTo(Math.cos(a)*p.s,Math.sin(a)*p.s);ctx.lineTo(Math.cos(a+.628)*p.s*.45,Math.sin(a+.628)*p.s*.45);}ctx.fill();}
+      else ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2); ctx.restore();});
+    if(t<120) requestAnimationFrame(tick); else ctx.clearRect(0,0,W,H); })();
+}
 document.getElementById('qrm-x').onclick=()=>close(false);
 document.getElementById('qrm-no').onclick=function(){ const h=document.getElementById('qrm-help'); if(h.hidden){h.hidden=false; this.textContent='Continue to the page · 繼續';} else close(false); };
 m.addEventListener('click',e=>{ if(e.target===m) close(false); });
