@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Seating admin · Gala Dinner 2026</title>
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: organiser's working tool  IDEA: banquet seating board — pick a guest, tap a seat
+   PICTURE: the floor plan, seats coloured by main course  COLOUR: gala red/cream/ink + 4 dish colours
+   TYPE: Archivo + Noto Sans HK  LAYOUT: top bar (counts, publish), guest list | plan, table lists */
+:root{--red:#b2351f;--red-d:#8f2915;--cream:#f6ead3;--paper:#fffaf0;--ink:#231a15;--soft:#6b5a4e;--line:#e6d6b8;--gold:#c9973a;--green:#3e5a3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:15px/1.5 "Noto Sans HK",system-ui,sans-serif}
+header{background:var(--red);color:#fff6e6;padding:14px max(3vw,14px);display:flex;gap:14px;align-items:center;flex-wrap:wrap}
+header h1{margin:0;font:800 clamp(20px,2.6vw,28px) Archivo,sans-serif;font-stretch:110%;flex:1 1 auto}
+header a{color:#fff6e6;font-size:14px}
+.pub{display:flex;align-items:center;gap:10px;background:rgba(255,246,230,.14);border:1px solid rgba(255,246,230,.35);border-radius:12px;padding:6px 8px 6px 14px}
+.pub b{font-size:14px}
+.sw{position:relative;width:56px;height:30px;border-radius:99px;border:0;background:#7c5f52;cursor:pointer;transition:background .2s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:24px;height:24px;border-radius:50%;background:#fff;transition:transform .2s}
+.sw[aria-checked=true]{background:#5fae5a}.sw[aria-checked=true]::after{transform:translateX(26px)}
+.wrap{max-width:1500px;margin:0 auto;padding:16px max(3vw,14px) 50px}
+.stats{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:14px}
+.stat{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:8px 14px}
+.stat b{font:800 22px Archivo,sans-serif;font-stretch:110%;margin-right:6px}
+.stat span{color:var(--soft);font-size:13px}
+.grid{display:grid;grid-template-columns:330px minmax(0,1fr);gap:16px;align-items:start}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:16px}
+.side{position:sticky;top:10px;max-height:calc(100vh - 20px);display:flex;flex-direction:column}
+.side .tools{padding:12px;border-bottom:1px solid var(--line);display:grid;gap:8px}
+.side input,.side select{width:100%;font:15px "Noto Sans HK",sans-serif;min-height:40px;padding:0 10px;border:1.5px solid #d6c29d;border-radius:10px;background:#fff}
+.list{overflow:auto;padding:6px}
+.g{display:flex;align-items:center;gap:10px;width:100%;text-align:left;border:2px solid transparent;background:none;border-radius:10px;padding:7px 8px;cursor:pointer;font:inherit;color:inherit}
+.g:hover{background:#f6ecda}
+.g.sel{border-color:var(--gold);background:#fff4dc}
+.g i{flex:none;width:14px;height:14px;border-radius:50%;background:#9aa0a6}
+.g .n{flex:1 1 auto;min-width:0}
+.g .n b{display:block;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .n small{display:block;color:var(--soft);font-size:12px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.g .ts{flex:none;font:800 12px Archivo,sans-serif;background:var(--ink);color:#fff;border-radius:6px;padding:3px 6px}
+.g .ts.no{background:#efe3cc;color:var(--soft)}
+.main{padding:14px}
+.bar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;min-height:46px;margin-bottom:8px;padding:8px 12px;border-radius:12px;background:#fff3df;border:1px dashed #d8bf97;font-size:14.5px}
+.bar b{color:var(--red)}
+.btn{min-height:38px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 14px "Noto Sans HK",sans-serif;padding:0 14px;cursor:pointer}
+.btn:hover{background:var(--red-d)}.btn.ghost{background:#fff;color:var(--red)}.btn.ghost:hover{background:#fff1ea}
+.btn[disabled]{opacity:.45;cursor:default}
+.planwrap{overflow-x:auto}.planwrap .plan{min-width:760px}
+.legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 4px;font-size:13.5px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.legend i{width:14px;height:14px;border-radius:50%}
+.tables{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
+.tcard{background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:13.5px}
+.tcard h3{margin:0 0 6px;font:800 15px Archivo,sans-serif;display:flex;justify-content:space-between}
+.tcard h3 span{font:500 12px "Noto Sans HK",sans-serif;color:var(--soft)}
+.tcard ol{margin:0;padding-left:20px}
+.tcard li{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tcard li i{display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;vertical-align:1px}
+.tcard li.e{color:#b9a68c}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%) translateY(120px);background:var(--ink);color:#fff;padding:11px 18px;border-radius:10px;transition:transform .3s;z-index:9}
+.toast.on{transform:translateX(-50%) translateY(0)}
+.gate{max-width:460px;margin:60px auto;padding:24px}
+.hide{display:none!important}
+.saving{opacity:.6;pointer-events:none}
+@media(max-width:980px){.grid{grid-template-columns:1fr}.side{position:static;max-height:420px}.tables{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media print{header,.side,.bar,.stats,.legend+.hintp{display:none}.grid{grid-template-columns:1fr}.planwrap .plan{min-width:0}body{background:#fff}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Seating admin · Gala Dinner</h1>
+  <div class="pub"><b id="pubTxt">Hidden from guests</b><button class="sw" id="pub" role="switch" aria-checked="false" aria-label="Publish seating plan to guests"></button></div>
+  <a href="admin.html" id="backAdmin">Guest admin</a>
+  <a href="seating.html" target="_blank" rel="noopener">Guest view ↗</a>
+</header>
+
+<div class="card gate hide" id="gate"><b>Admin key needed.</b><p>Open this page from the admin link in the Google Sheet (Summary tab, cell I2), then click “Seating”.</p></div>
+
+<div class="wrap hide" id="app">
+  <div class="stats" id="stats"></div>
+  <div class="grid">
+    <aside class="card side">
+      <div class="tools">
+        <input id="q" type="search" placeholder="Search guest…">
+        <select id="filt"><option value="un">Not seated yet</option><option value="all">All guests</option><option value="seated">Seated</option></select>
+        <button class="btn ghost" id="auto" type="button">Auto-fill empty seats with unseated guests</button>
+      </div>
+      <div class="list" id="list"></div>
+    </aside>
+    <section class="card main">
+      <div class="bar" id="bar">Select a guest on the left, then tap a seat. Tap a taken seat to select that guest.</div>
+      <div class="planwrap" id="plan"></div>
+      <div class="legend" id="legend"></div>
+      <div class="tables" id="tables"></div>
+      <p style="margin:12px 4px 0;display:flex;gap:10px;flex-wrap:wrap"><button class="btn ghost" type="button" onclick="window.print()">Print plan &amp; table lists</button></p>
+    </section>
+  </div>
+</div>
+<div class="toast" id="toast"></div>
+
+<script src="config.js"></script>
+<script src="assets/seatplan.js"></script>
+<script>
+{
+const API=window.GALA_API||'', $=id=>document.getElementById(id), M=SeatPlan.MAIN;
+const KEY=new URLSearchParams(location.search).get('k')||'';
+let G=[], sel=null, published=false, busy=false;
+if(KEY) $('backAdmin').href='admin.html?k='+encodeURIComponent(KEY);
+const name=g=>[g.firstName,g.surname].filter(Boolean).join(' ')||g.email||g.code;
+const initials=g=>((g.firstName||'').trim()[0]||'')+((g.surname||'').trim()[0]||'')||'?';
+const col=g=>g&&M[g.main]?M[g.main].c:'#9aa0a6';
+function toast(t){const e=$('toast');e.textContent=t;e.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove('on'),2400);}
+async function api(action,extra){const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({action,key:KEY},extra||{}))});const j=await r.json();if(!j.ok)throw new Error(j.error||'Failed');return j;}
+const at=(t,s)=>G.find(g=>g.table===t&&g.seat===s);
+
+$('legend').innerHTML=Object.keys(M).map(k=>`<span><i style="background:${M[k].c}"></i>${M[k].en}</span>`).join('')+'<span><i style="background:#9aa0a6"></i>No choice yet</span>';
+
+function render(){
+  const seated=G.filter(g=>g.table).length, cnt={A:0,B:0,C:0,D:0};
+  G.forEach(g=>{ if(g.table&&cnt[g.main]!=null) cnt[g.main]++; });
+  $('stats').innerHTML=`<div class="stat"><b>${seated}</b><span>/ 48 seats filled</span></div><div class="stat"><b>${G.length-seated}</b><span>guests not seated</span></div>`+
+    Object.keys(cnt).map(k=>`<div class="stat"><b style="color:${M[k].c}">${cnt[k]}</b><span>${M[k].en} seated</span></div>`).join('');
+  const q=$('q').value.trim().toLowerCase(), f=$('filt').value;
+  const list=G.filter(g=>(f==='all'||(f==='un'?!g.table:!!g.table)) && (!q||[name(g),g.email,g.org].join(' ').toLowerCase().includes(q)))
+    .sort((a,b)=>(a.table||99)-(b.table||99)||(a.seat||0)-(b.seat||0)||name(a).localeCompare(name(b)));
+  const L=$('list'); L.textContent='';
+  if(!list.length){ const p=document.createElement('p'); p.style.cssText='color:var(--soft);padding:12px'; p.textContent=f==='un'?'Everyone is seated 🎉':'No guests match.'; L.append(p); }
+  list.forEach(g=>{ const b=document.createElement('button'); b.type='button'; b.className='g'+(sel===g?' sel':''); b.dataset.code=g.code;
+    const i=document.createElement('i'); i.style.background=col(g);
+    const n=document.createElement('span'); n.className='n'; const nb=document.createElement('b'); nb.textContent=name(g); const ns=document.createElement('small'); ns.textContent=(g.main&&M[g.main]?M[g.main].en:'No main course yet')+(g.dietary?' · ⚠ '+g.dietary:'');
+    n.append(nb,ns); const ts=document.createElement('span'); ts.className='ts'+(g.table?'':' no'); ts.textContent=g.table?`T${g.table}·S${g.seat}`:'—';
+    b.append(i,n,ts); L.append(b); });
+  SeatPlan.render($('plan'),{
+    tableSub:t=>{const n=G.filter(g=>g.table===t).length; return n+'/8';},
+    seat:(t,s)=>{ const g=at(t,s);
+      if(!g) return {cls:sel?'target':'', title:`Table ${t} seat ${s}: empty${sel?' — click to seat '+name(sel):''}`};
+      return {color:col(g), cls:'taken'+(M[g.main]?'':' nochoice')+(sel===g?' sel':''), label:initials(g).toUpperCase(), title:`T${t} S${s}: ${name(g)}${g.main?' — '+M[g.main].en:''}${g.dietary?' · '+g.dietary:''}`}; },
+    onSeat
+  });
+  $('tables').innerHTML='';
+  for(let t=1;t<=6;t++){ const c=document.createElement('div'); c.className='tcard'; const h=document.createElement('h3'); h.textContent='Table '+t;
+    const sp=document.createElement('span'); sp.textContent=G.filter(g=>g.table===t).length+'/8'; h.append(sp); const ol=document.createElement('ol');
+    for(let s=1;s<=8;s++){ const g=at(t,s), li=document.createElement('li'); if(g){ const i=document.createElement('i'); i.style.background=col(g); li.append(i, name(g)+(g.main?' ('+g.main+')':'')); } else { li.className='e'; li.textContent='empty'; } ol.append(li); }
+    c.append(h,ol); $('tables').append(c); }
+  const bar=$('bar'); bar.textContent='';
+  if(sel){ const b=document.createElement('b'); b.textContent=name(sel); bar.append('Selected: ',b,` ${sel.table?`(now Table ${sel.table} · Seat ${sel.seat})`:'(not seated)'} — tap a seat to place. `);
+    if(sel.table){ const u=document.createElement('button'); u.className='btn ghost'; u.type='button'; u.textContent='Unseat'; u.onclick=()=>save([{code:sel.code,table:'',seat:''}],'Unseated'); bar.append(u); }
+    const c=document.createElement('button'); c.className='btn ghost'; c.type='button'; c.textContent='Cancel'; c.onclick=()=>{sel=null;render();}; bar.append(' ',c); }
+  else bar.textContent='Select a guest on the left, then tap a seat. Tap a taken seat to select that guest.';
+  $('pub').setAttribute('aria-checked',published); $('pubTxt').textContent=published?'Published to guests':'Hidden from guests';
+}
+function onSeat(t,s){
+  if(busy) return; const occ=at(t,s);
+  if(!sel){ if(occ){ sel=occ; render(); } else toast('Select a guest first'); return; }
+  if(occ===sel){ sel=null; render(); return; }
+  const ch=[{code:sel.code,table:t,seat:s}];
+  if(occ){ ch.push({code:occ.code,table:sel.table||'',seat:sel.seat||''}); }   // swap
+  save(ch, occ?`Swapped ${name(sel)} ↔ ${name(occ)}`:`${name(sel)} → Table ${t} · Seat ${s}`, true);
+}
+async function save(changes,msg,clearSel){
+  busy=true; document.body.classList.add('saving');
+  try{ const r=await api('adminSeats',{changes}); r.guests.forEach(u=>{const g=G.find(x=>x.code===u.code); if(g) Object.assign(g,u);});
+    if(clearSel) sel=null; else if(sel) sel=G.find(g=>g.code===sel.code); toast(msg); }
+  catch(e){ toast(e.message); }
+  finally{ busy=false; document.body.classList.remove('saving'); render(); }
+}
+$('list').addEventListener('click',e=>{const b=e.target.closest('.g'); if(!b) return; const g=G.find(x=>x.code===b.dataset.code); sel=sel===g?null:g; render();});
+['q','filt'].forEach(id=>$(id).addEventListener('input',render));
+$('auto').onclick=()=>{
+  const un=G.filter(g=>!g.table).sort((a,b)=>(a.main||'Z').localeCompare(b.main||'Z')), ch=[];
+  for(let t=1;t<=6&&un.length;t++) for(let s=1;s<=8&&un.length;s++) if(!at(t,s)){ const g=un.shift(); ch.push({code:g.code,table:t,seat:s}); }
+  if(!ch.length){ toast(G.some(g=>!g.table)?'No empty seats left':'Everyone is already seated'); return; }
+  if($('auto').dataset.armed){ delete $('auto').dataset.armed; $('auto').textContent='Auto-fill empty seats with unseated guests'; save(ch,`Seated ${ch.length} guests`,true); }
+  else { $('auto').dataset.armed='1'; $('auto').textContent=`Confirm: seat ${ch.length} guests?`; setTimeout(()=>{ if($('auto').dataset.armed){ delete $('auto').dataset.armed; $('auto').textContent='Auto-fill empty seats with unseated guests'; } },4000); }
+};
+$('pub').onclick=async()=>{ try{ const r=await api('adminPublish',{on:!published}); published=r.published; toast(published?'Seating plan is now visible to guests':'Seating plan hidden from guests'); render(); }catch(e){ toast(e.message); } };
+async function load(){ try{ const d=await api('adminData'); G=d.guests.map(g=>Object.assign(g,{table:Number(g.table)||'',seat:Number(g.seat)||''})); published=!!d.published; $('app').classList.remove('hide'); $('gate').classList.add('hide'); if(sel) sel=G.find(g=>g.code===sel.code)||null; render(); }
+  catch(e){ $('gate').classList.remove('hide'); $('app').classList.add('hide'); if(KEY) toast(e.message); } }
+if(KEY) load(); else $('gate').classList.remove('hide');
+setInterval(()=>{ if(!busy && !sel && document.visibilityState==='visible' && KEY) load(); },45000);
+}
+</script>
+</body>
+</html>

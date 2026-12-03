@@ -27,7 +27,8 @@ const MAINS = {
 };
 
 const HEAD = ['Code', 'First Name', 'Surname', 'Email', 'Organisation', 'Main Course', 'Dietary / Allergy Notes',
-  'Status', 'Source', 'Submitted At', 'Times Changed', 'Personal Link', 'Email Sent At', 'Last Updated By', 'Confirmation Emailed At'];
+  'Status', 'Source', 'Submitted At', 'Times Changed', 'Personal Link', 'Email Sent At', 'Last Updated By', 'Confirmation Emailed At', 'Table', 'Seat'];
+const TABLES = 6, SEATS_PER_TABLE = 8;
 
 // Full dish names for the confirmation email
 const DISH = {
@@ -66,6 +67,9 @@ function route_(p) {
       case 'adminData': out = adminData_(p.key); break;
       case 'adminSave': out = adminSave_(p.key, p.guest || {}); break;
       case 'adminDelete': out = adminDelete_(p.key, p.code); break;
+      case 'adminSeats': out = adminSeats_(p.key, p.changes || []); break;
+      case 'adminPublish': out = adminPublish_(p.key, !!p.on); break;
+      case 'seating': out = seating_(p); break;
       default: out = { service: 'gala-menu', closed: isClosed_() };
     }
     out.ok = true;
@@ -134,6 +138,8 @@ function adminData_(key) {
   return {
     guests: rows.map(rowToGuest_),
     mains: MAINS,
+    published: isPublished_(),
+    tables: TABLES, seatsPerTable: SEATS_PER_TABLE,
     sheetUrl: ss.getUrl(),
     deadline: CONFIG.DEADLINE,
     closed: isClosed_(),
@@ -189,6 +195,65 @@ function adminDelete_(key, code) {
     sh.deleteRow(r + 1);
     return { deleted: code };
   });
+}
+
+/* ================= Seating ================= */
+
+function isPublished_() { return PropertiesService.getScriptProperties().getProperty('SEATING_PUBLISHED') === '1'; }
+
+function adminPublish_(key, on) {
+  checkKey_(key);
+  PropertiesService.getScriptProperties().setProperty('SEATING_PUBLISHED', on ? '1' : '0');
+  log_(on ? 'Admin publish seating' : 'Admin hide seating', blankRow_(''));
+  return { published: on };
+}
+
+/** changes: [{code, table, seat}] — table/seat blank = unassign. A seat given to someone is cleared from anyone else. */
+function adminSeats_(key, changes) {
+  checkKey_(key);
+  if (!Array.isArray(changes) || !changes.length) return { guests: [] };
+  return withLock_(() => {
+    const sh = guestSheet_();
+    const rows = sh.getDataRange().getValues();
+    const tC = COL.Table, sC = COL.Seat, touched = new Set();
+    changes.forEach(ch => {
+      const code = cleanCode_(ch.code);
+      const r = findRow_(rows, code, '');
+      if (r < 0) throw new Error('Guest not found: ' + code);
+      const t = Number(ch.table) || '', st = Number(ch.seat) || '';
+      if (t && (t < 1 || t > TABLES || st < 1 || st > SEATS_PER_TABLE)) throw new Error('Invalid table/seat.');
+      if (t) for (let i = 1; i < rows.length; i++) {
+        if (i !== r && Number(rows[i][tC]) === t && Number(rows[i][sC]) === st) { rows[i][tC] = ''; rows[i][sC] = ''; touched.add(i); }
+      }
+      rows[r][tC] = t; rows[r][sC] = t ? st : ''; touched.add(r);
+    });
+    touched.forEach(i => sh.getRange(i + 1, tC + 1, 1, 2).setValues([[rows[i][tC], rows[i][sC]]]));
+    return { guests: [...touched].map(i => rowToGuest_(rows[i])) };
+  });
+}
+
+/** Public: occupied seats (main-course letter only, no names) + the caller's own seat when they identify themselves. */
+function seating_(p) {
+  const published = isPublished_();
+  const out = { published: published, tables: TABLES, seatsPerTable: SEATS_PER_TABLE, seats: [], me: null };
+  if (!published) return out;
+  const rows = guestSheet_().getDataRange().getValues();
+  for (let i = 1; i < rows.length; i++) {
+    const t = Number(rows[i][COL.Table]), st = Number(rows[i][COL.Seat]);
+    if (t && st) out.seats.push({ t: t, s: st, m: String(rows[i][COL['Main Course']] || '').charAt(0) });
+  }
+  const code = cleanCode_(p.code), email = String(p.email || '').trim().toLowerCase(), sur = String(p.surname || '').trim().toLowerCase();
+  let r = -1;
+  if (code) r = findRow_(rows, code, '');
+  if (r < 0 && email && sur) {
+    const k = findRow_(rows, '', email);
+    if (k > 0 && String(rows[k][COL.Surname]).trim().toLowerCase() === sur) r = k;
+  }
+  if (r > 0) {
+    const g = rowToGuest_(rows[r]);
+    out.me = { firstName: g.firstName, surname: g.surname, main: g.main, table: g.table, seat: g.seat, code: g.code };
+  } else if (code || email) out.notFound = true;
+  return out;
 }
 
 /* ================= Sheet menu ================= */
@@ -380,9 +445,10 @@ function ensureSheets_() {
     g.setFrozenRows(1);
     g.setColumnWidths(1, HEAD.length, 140); g.setColumnWidth(6, 320); g.setColumnWidth(7, 240); g.setColumnWidth(12, 330);
   }
-  if (g.getRange(1, HEAD.length).getValue() !== HEAD[HEAD.length - 1]) {
-    g.getRange(1, HEAD.length).setValue(HEAD[HEAD.length - 1]).setFontWeight('bold').setBackground('#b2351f').setFontColor('#ffffff');
-  }
+  const hdr = g.getRange(1, 1, 1, HEAD.length).getValues()[0];
+  HEAD.forEach((h, i) => {
+    if (hdr[i] !== h) g.getRange(1, i + 1).setValue(h).setFontWeight('bold').setBackground('#b2351f').setFontColor('#ffffff');
+  });
   if (!ss.getSheetByName('Summary')) {
     const s = ss.insertSheet('Summary', 1);
     const data = [
@@ -473,7 +539,8 @@ function rowToGuest_(x) {
     dietary: String(x[COL['Dietary / Allergy Notes']] || ''), status: String(x[COL.Status] || ''),
     source: String(x[COL.Source] || ''), submittedAt: fmt_(x[COL['Submitted At']]),
     changed: Number(x[COL['Times Changed']]) || 0, link: String(x[COL['Personal Link']] || ''),
-    emailedAt: fmt_(x[COL['Email Sent At']]), updatedBy: String(x[COL['Last Updated By']] || '')
+    emailedAt: fmt_(x[COL['Email Sent At']]), updatedBy: String(x[COL['Last Updated By']] || ''),
+    table: Number(x[COL.Table]) || '', seat: Number(x[COL.Seat]) || ''
   };
 }
 function cleanCode_(c) { return String(c || '').toUpperCase().replace(/[^A-Z0-9]/g, '').slice(0, 12); }

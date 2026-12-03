@@ -308,7 +308,7 @@ footer img{height:44px;width:auto}
     <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5A7 7 0 0 1 19 9.5C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg></span><div><b>9/F, Bank of China (Hong Kong) Complex</b><span>Faculty Lounge, City University of Hong Kong, Kowloon Tong</span><a class="dirlink" href="directions.html">Step-by-step directions →</a></div></li>
     <li><span class="ico"><svg viewBox="0 0 24 24"><path d="M8 3l4 3 4-3 4 3-2 4h-2v11H8V10H6L4 6z"/></svg></span><div><b>Dress Code: Smart Casual</b><span>服飾：時尚便服</span></div></li>
   </ul>
-  <div class="cta-wrap"><a class="cta" href="#menu">Choose my main course 選擇主菜 <i>↓</i></a> <a class="cta ghost2" href="directions.html">How to get there 路線指引</a></div>
+  <div class="cta-wrap"><a class="cta" href="#menu">Choose my main course 選擇主菜 <i>↓</i></a> <a class="cta ghost2" href="directions.html">How to get there 路線指引</a> <a class="cta ghost2" id="seatCta" href="seating.html">Find my seat 查看座位</a></div>
 </section>
 
 <main>
@@ -403,7 +403,7 @@ footer img{height:44px;width:auto}
           <a class="btn sm ghost" id="ocal" target="_blank" rel="noopener">Outlook.com</a>
         </div>
       </div>
-      <p style="margin:16px 0 0"><a class="btn sm ghost" href="directions.html">How to get to the Faculty Lounge →</a></p>
+      <p style="margin:16px 0 0;display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn sm ghost" href="directions.html">How to get to the Faculty Lounge →</a><a class="btn sm ghost" id="seatBtn" href="seating.html">Find my seat →</a></p>
       <div class="linkbox hide" id="linkBox">Bookmark your personal link to view or change your choice later:<code id="myLink"></code><button class="btn sm ghost" type="button" id="copyBtn">Copy link</button></div>
       <div class="done-actions"><button class="btn ghost" type="button" id="changeBtn">Change my choice 更改選擇</button></div>
     </div>
@@ -531,6 +531,7 @@ function showDone(g, celebrate, emailSent){
   const mn=$('mailNote'); mn.classList.toggle('hide',!celebrate);
   if(celebrate) $('mailText').textContent = emailSent ? 'A confirmation email has been sent to '+g.email : 'Saved. Your confirmation email is on its way to '+g.email;
   calLinks(g);
+  if(g.code){ document.getElementById('seatBtn').href='seating.html?g='+encodeURIComponent(g.code); document.getElementById('seatCta').href='seating.html?g='+encodeURIComponent(g.code); }
   const needLink=g.link && g.code!==CODE; $('linkBox').classList.toggle('hide',!needLink); if(needLink) $('myLink').textContent=g.link;
   $('f').classList.add('hide'); const d=$('done'); d.classList.remove('hide');
   d.querySelectorAll('.seal,.ticket').forEach(el=>{el.style.animation='none';void el.getBoundingClientRect();el.style.animation='';});

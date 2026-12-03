@@ -72,6 +72,7 @@ dialog textarea{min-height:70px}
 <header>
   <h1>Gala Dinner · Menu admin</h1>
   <a class="btn ghost sm" id="sheetLink" href="#" target="_blank" rel="noopener">Open Google Sheet</a>
+  <a class="btn ghost sm" id="seatLink" href="admin-seating.html">Seating plan</a>
   <a class="btn ghost sm" href="./" target="_blank" rel="noopener">Guest page</a>
 </header>
 
@@ -129,6 +130,7 @@ const API = window.GALA_API || '';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let KEY = new URLSearchParams(location.search).get('k') || '';
+if(KEY) document.getElementById('seatLink').href='admin-seating.html?k='+encodeURIComponent(KEY);
 let data = null, editing = null, sortKey = 'name', sortDir = 1;
 
 async function api(action, extra){
