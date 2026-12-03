@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#b2351f">
 <link rel="icon" href="assets/favicon.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Delius&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: calm, celebratory place-card  IDEA: the seating chart at a banquet entrance
    PICTURE: the floor plan with your seat pulsing gold  COLOUR: gala red, cream, ink + 4 main-course colours
@@ -43,7 +43,23 @@ input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(178,5
 .result{margin-top:20px;padding:22px;border-radius:18px;background:linear-gradient(160deg,#fff,#fff6e4);border:2px solid var(--gold);position:relative;overflow:hidden;animation:pop .55s cubic-bezier(.3,1.5,.5,1)}
 .result[hidden]{display:none}
 @keyframes pop{from{opacity:0;transform:translateY(16px) scale(.95)}}
-.reveal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.reveal{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:22px;align-items:center}
+.cat{position:relative;width:170px;aspect-ratio:920/1000;border-radius:18px;overflow:hidden;background:#b2351f;border:3px solid #fff6e6;box-shadow:0 18px 36px -14px rgba(0,0,0,.7);z-index:2;animation:catin .7s .2s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none}
+@keyframes catin{from{opacity:0;transform:translateY(30px) scale(.6) rotate(-8deg)}}
+.cat .cb{position:absolute;width:208.7%;left:-108.7%;top:-8%;max-width:none}
+.cat .cl{position:absolute}
+.cat .cl img{display:block;width:100%;height:100%}
+.cat .hd{left:7.5%;top:27.8%;width:76.7%;height:45.7%;transform-origin:48% 99%;animation:ctilt 1.6s ease-in-out infinite alternate}
+.cat .ar{left:72.4%;top:3.8%;width:27.6%;height:75.7%;transform-origin:67% 95%;animation:ctoast 1.4s ease-in-out infinite}
+.cat .f1{left:-10.65%;top:52.2%;width:33.3%;height:29.5%;transform-origin:57% 90%;animation:cwig 1s ease-in-out infinite alternate}
+.cat .f2{left:18.3%;top:71.9%;width:21.2%;height:28.1%;transform-origin:46% 97%;animation:cwig 1.3s ease-in-out infinite alternate-reverse}
+@keyframes ctilt{0%{transform:rotate(-4deg)}100%{transform:rotate(4deg)}}
+@keyframes ctoast{0%,100%{transform:rotate(0)}35%{transform:rotate(-11deg)}50%{transform:rotate(-7deg)}65%{transform:rotate(-11deg)}}
+@keyframes cwig{0%{transform:rotate(-5deg)}100%{transform:rotate(6deg)}}
+.cat .bb{position:absolute;bottom:64%;width:5%;aspect-ratio:1;border-radius:50%;border:1.5px solid #fff6e6;animation:crise 1.8s linear infinite;opacity:0}
+@keyframes crise{0%{transform:translateY(0);opacity:0}15%{opacity:1}100%{transform:translateY(-900%);opacity:0}}
+.cheers{position:absolute;left:0;right:0;bottom:0;padding:6px 4px 7px;background:linear-gradient(transparent,rgba(42,29,23,.85));color:#ffe3a3;text-align:center;font:400 15px/1.1 Delius,"Noto Sans HK",sans-serif;letter-spacing:.02em}
+
 .ticket{display:flex;border-radius:18px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(0,0,0,.5);animation:flipin .8s .1s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 0}
 @keyframes flipin{from{transform:perspective(700px) rotateX(-85deg);opacity:0}}
 .tk-l,.tk-r{padding:14px 18px;text-align:center;line-height:1;min-width:112px}
@@ -85,7 +101,8 @@ input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(178,5
 .hint{font-size:13px;color:var(--soft);margin:6px 6px 0}
 footer{background:var(--red);color:#fff6e6;text-align:center;padding:22px 16px;font-size:13.5px}
 footer a{color:#fff}
-@media(max-width:680px){.row{grid-template-columns:1fr}.reveal{grid-template-columns:1fr;justify-items:center;text-align:center}.dish{justify-content:center}.logos img{height:30px}.tk-l,.tk-r{min-width:104px}}
+@media(max-width:860px){.reveal{grid-template-columns:auto minmax(0,1fr)}.reveal .cat{grid-row:span 2}}
+@media(max-width:680px){.row{grid-template-columns:1fr}.reveal .cat{grid-row:auto;width:150px}.reveal{grid-template-columns:1fr;justify-items:center;text-align:center}.dish{justify-content:center}.logos img{height:30px}.tk-l,.tk-r{min-width:104px}}
 </style>
 </head>
 <body>
@@ -111,6 +128,14 @@ footer a{color:#fff}
     <div class="pick" id="pick" hidden></div>
     <div class="result" id="result" hidden>
       <div class="reveal">
+        <div class="cat" aria-hidden="true">
+          <img class="cb" src="assets/hero-base.jpg" alt="">
+          <div class="cl f2"><img src="assets/hero-fish2.webp" alt=""></div>
+          <div class="cl f1"><img src="assets/hero-fish1.webp" alt=""></div>
+          <div class="cl hd"><img src="assets/hero-head.webp" alt=""></div>
+          <div class="cl ar"><img src="assets/hero-arm.webp" alt=""><i class="bb" style="left:30%"></i><i class="bb" style="left:48%;animation-delay:.7s"></i><i class="bb" style="left:60%;animation-delay:1.3s"></i></div>
+          <div class="cheers" id="catSay">Welcome! 歡迎 🥂</div>
+        </div>
         <div class="ticket">
           <div class="tk-l"><small>TABLE 枱</small><b id="rT">0</b></div>
           <div class="tk-r"><small>SEAT 座</small><b id="rS">0</b></div>
@@ -153,6 +178,7 @@ function draw(){
   const map={}; (data&&data.seats||[]).forEach(x=>map[x.t+'-'+x.s]=x.m);
   const m=me&&me.table?me:null;
   const svg=SeatPlan.render($('plan'),{
+    meImg:'assets/hero-head.webp',
     tableClass:t=>m&&m.table===t?'hl':'',
     seat:(t,s)=>{ const k=map[t+'-'+s], isMe=m&&m.table===t&&m.seat===s;
       if(k===undefined) return {title:`Table ${t}, seat ${s}: empty`, cls:m&&m.table!==t?'dim':''};
@@ -189,6 +215,8 @@ function reveal(m){
   res.querySelector('.ticket').style.animation='none'; void res.offsetWidth; res.querySelector('.ticket').style.animation='';
   countUp($('rT'),m.table,700); countUp($('rS'),m.seat,900);
   $('rName').textContent=[m.firstName,m.surname].filter(Boolean).join(' ');
+  $('catSay').textContent='Welcome, '+(m.firstName||'friend')+'! 🥂';
+  const ct=document.querySelector('.reveal .cat'); ct.style.animation='none'; void ct.offsetWidth; ct.style.animation='';
   $('rSeat').textContent=`Table ${m.table} · Seat ${m.seat}  ·  第 ${m.table} 枱 第 ${m.seat} 座`;
   const d=$('rDish'); d.textContent=''; if(m.main&&M[m.main]){ const i=document.createElement('i'); i.style.background=M[m.main].c; d.append(i,'Your main course: '+M[m.main].en+' · '+M[m.main].zh); }
   const mt=$('mates'); mt.textContent='';

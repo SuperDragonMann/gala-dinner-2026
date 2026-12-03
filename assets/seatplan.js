@@ -53,6 +53,16 @@
           'aria-label': info.title || `Table ${t}, seat ${s}` }, svg);
         if (info.me) el('circle', { cx: p.x, cy: p.y, r: R + 9, class: 'mering' }, sg);
         el('circle', { cx: p.x, cy: p.y, r: R, class: 'dot', style: info.color ? `fill:${info.color};stroke:${info.color}` : '' }, sg);
+        if (info.me && opts.meImg) {
+          const cid = 'mc' + t + '_' + s;
+          const cp = el('clipPath', { id: cid }, sg); el('circle', { cx: p.x, cy: p.y, r: R - 3 }, cp);
+          el('circle', { cx: p.x, cy: p.y, r: R - 3, fill: '#fff6e6' }, sg);
+          const cg = el('g', { 'clip-path': `url(#${cid})` }, sg);
+          const iw = R * 3.4, ih = iw * 457 / 706;
+          const im = el('image', { href: opts.meImg, x: p.x - iw * 0.5, y: p.y - ih * 0.56, width: iw, height: ih, class: 'mecat' }, cg);
+          el('circle', { cx: p.x, cy: p.y, r: R, fill: 'none', stroke: info.color || '#c9973a', 'stroke-width': 4 }, sg);
+          sg.classList.add('hasme');
+        }
         const lab = el('text', { x: p.x, y: p.y + 1, class: 'slabel' + (info.color ? ' on' : ''), 'text-anchor': 'middle', 'dominant-baseline': 'middle' }, sg);
         lab.textContent = info.label != null ? info.label : String(s);
         if (info.title) { const tt = el('title', {}, sg); tt.textContent = info.title; }
@@ -65,6 +75,7 @@
             const tx = el('text', a, sg); tx.textContent = ln;
           });
         }
+        if (info.me && opts.meImg) lab.style.display = 'none';
         if (info.me) { const y = el('text', { x: p.x, y: s <= 4 ? p.y - R - 16 : p.y + R + 22, class: 'youtag', 'text-anchor': 'middle' }, sg); y.textContent = 'YOU'; }
       }
     }
@@ -101,6 +112,8 @@
 @keyframes meping{0%{opacity:1;transform:scale(.85)}100%{opacity:0;transform:scale(1.5)}}
 .plan .sname{font:700 11.5px "Noto Sans HK",sans-serif;fill:#2a1d17;pointer-events:none}
 .plan .sname.s2{font-weight:500;fill:#5a4a3e}
+.plan .mecat{transform-box:fill-box;transform-origin:50% 90%;animation:mesway 1.6s ease-in-out infinite alternate}
+@keyframes mesway{from{transform:rotate(-6deg)}to{transform:rotate(6deg)}}
 .plan .youtag{font:800 14px Archivo,sans-serif;fill:#c9973a;letter-spacing:.1em}
 @media(prefers-reduced-motion:reduce){.plan .mering{animation:none}}`;
   const st = document.createElement('style'); st.textContent = CSS; document.head.appendChild(st);
