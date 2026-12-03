@@ -132,7 +132,7 @@ function render(){
   list.forEach(g=>{ const b=document.createElement('button'); b.type='button'; b.className='g'+(sel===g?' sel':''); b.dataset.code=g.code;
     const i=document.createElement('i'); i.style.background=col(g);
     const n=document.createElement('span'); n.className='n'; const nb=document.createElement('b'); nb.textContent=name(g); const ns=document.createElement('small'); ns.textContent=(g.main&&M[g.main]?M[g.main].en:'No main course yet')+(g.dietary?' · ⚠ '+g.dietary:'');
-    n.append(nb,ns); const ts=document.createElement('span'); ts.className='ts'+(g.table?'':' no'); ts.textContent=g.table?`T${g.table}·S${g.seat}`:'—';
+    n.append(nb,ns); const ts=document.createElement('span'); ts.className='ts'+(g.table?'':' no'); ts.textContent=g.table?`T${g.table}·S${g.seat}`:(g.code?'—':'needs code'); if(!g.code) b.title='Added in the Sheet without a code. Run Gala Menu → Generate codes & personal links.';
     b.append(i,n,ts); L.append(b); });
   SeatPlan.render($('plan'),{
     names:true,
@@ -169,10 +169,10 @@ async function save(changes,msg,clearSel){
   catch(e){ toast(e.message); }
   finally{ busy=false; document.body.classList.remove('saving'); render(); }
 }
-$('list').addEventListener('click',e=>{const b=e.target.closest('.g'); if(!b) return; const g=G.find(x=>x.code===b.dataset.code); sel=sel===g?null:g; render();});
+$('list').addEventListener('click',e=>{const b=e.target.closest('.g'); if(!b) return; if(!b.dataset.code){ toast('This guest has no code yet. In the Sheet: Gala Menu → Generate codes & personal links, then Refresh.'); return; } const g=G.find(x=>x.code===b.dataset.code); sel=sel===g?null:g; render();});
 ['q','filt'].forEach(id=>$(id).addEventListener('input',render));
 $('auto').onclick=()=>{
-  const un=G.filter(g=>!g.table).sort((a,b)=>(a.main||'Z').localeCompare(b.main||'Z')), ch=[];
+  const un=G.filter(g=>!g.table&&g.code).sort((a,b)=>(a.main||'Z').localeCompare(b.main||'Z')), ch=[];
   for(let t=1;t<=6&&un.length;t++) for(let s=1;s<=8&&un.length;s++) if(!at(t,s)){ const g=un.shift(); ch.push({code:g.code,table:t,seat:s}); }
   if(!ch.length){ toast(G.some(g=>!g.table)?'No empty seats left':'Everyone is already seated'); return; }
   if($('auto').dataset.armed){ delete $('auto').dataset.armed; $('auto').textContent='Auto-fill empty seats with unseated guests'; save(ch,`Seated ${ch.length} guests`,true); }
