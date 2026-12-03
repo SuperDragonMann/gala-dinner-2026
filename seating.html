@@ -40,17 +40,34 @@ input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(178,5
 .btn.busy{opacity:.6;pointer-events:none}
 .msg{margin:12px 0 0;font-size:14.5px;color:#a3180a}
 .msg:empty{display:none}
-.result{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:20px;padding:20px;border-radius:16px;background:#fff;border:2px solid var(--gold);animation:pop .5s cubic-bezier(.3,1.5,.5,1)}
+.result{margin-top:20px;padding:22px;border-radius:18px;background:linear-gradient(160deg,#fff,#fff6e4);border:2px solid var(--gold);position:relative;overflow:hidden;animation:pop .55s cubic-bezier(.3,1.5,.5,1)}
 .result[hidden]{display:none}
-@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.97)}}
-.tnum{width:120px;height:120px;border-radius:20px;background:var(--ink);color:#fff;display:grid;place-items:center;text-align:center;line-height:1}
-.tnum small{display:block;font:800 12px Archivo,sans-serif;letter-spacing:.14em;opacity:.8}
-.tnum b{display:block;font:800 54px Archivo,sans-serif;font-stretch:112%}
+@keyframes pop{from{opacity:0;transform:translateY(16px) scale(.95)}}
+.reveal{display:grid;grid-template-columns:auto minmax(0,1fr);gap:22px;align-items:center}
+.ticket{display:flex;border-radius:18px;overflow:hidden;box-shadow:0 16px 30px -16px rgba(0,0,0,.5);animation:flipin .8s .1s cubic-bezier(.3,1.4,.5,1) both;transform-origin:50% 0}
+@keyframes flipin{from{transform:perspective(700px) rotateX(-85deg);opacity:0}}
+.tk-l,.tk-r{padding:14px 18px;text-align:center;line-height:1;min-width:112px}
+.tk-l{background:var(--ink);color:#fff}
+.tk-r{background:var(--red);color:#fff;border-left:2px dashed rgba(255,255,255,.5)}
+.ticket small{display:block;font:800 12px Archivo,"Noto Sans HK",sans-serif;letter-spacing:.12em;opacity:.85}
+.ticket b{display:block;font:800 64px/1.05 Archivo,sans-serif;font-stretch:112%;margin-top:6px}
 .res-h{font:800 clamp(22px,3vw,30px)/1.1 Archivo,sans-serif;font-stretch:108%}
 .res-h em{font-style:normal;color:var(--red)}
 .res-p{margin:6px 0 0;color:var(--soft)}
-.dish{display:inline-flex;align-items:center;gap:8px;text-align:left;margin-top:10px;font-weight:700;font-size:15px}
+.dish{display:flex;align-items:center;gap:8px;margin-top:10px;font-weight:700;font-size:15px;text-align:left}
 .dish i{flex:none;width:16px;height:16px;border-radius:50%}
+.btn.sm2{min-height:42px;font-size:15px;margin-top:12px;padding:0 16px}
+.mates{margin-top:18px;padding-top:14px;border-top:1px dashed var(--line)}
+.mates h3{margin:0 0 8px;font:800 15px Archivo,"Noto Sans HK",sans-serif;letter-spacing:.04em}
+.mates ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.mates li{background:#fff;border:1px solid var(--line);border-radius:99px;padding:6px 12px 6px 6px;font-size:14px;display:flex;gap:8px;align-items:center;opacity:0;animation:mate .4s ease-out forwards}
+.mates li b{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#efe3cc;font:800 12px Archivo,sans-serif}
+.mates li.me{background:#fff3d6;border-color:var(--gold)}.mates li.me b{background:var(--gold);color:#fff}
+@keyframes mate{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.pick{margin-top:16px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.pick[hidden]{display:none}
+#fx{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:50}
+.plan.zoomed{transition:none}
 .plancard{margin-top:20px;padding:clamp(10px,2vw,20px)}
 .plan-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;margin:4px 6px 10px}
 .plan-h h2{margin:0;font:800 20px Archivo,sans-serif;font-stretch:110%}
@@ -68,7 +85,7 @@ input:focus{outline:none;border-color:var(--red);box-shadow:0 0 0 4px rgba(178,5
 .hint{font-size:13px;color:var(--soft);margin:6px 6px 0}
 footer{background:var(--red);color:#fff6e6;text-align:center;padding:22px 16px;font-size:13.5px}
 footer a{color:#fff}
-@media(max-width:680px){.row{grid-template-columns:1fr}.result{grid-template-columns:1fr;text-align:center}.tnum{margin:0 auto}.logos img{height:30px}}
+@media(max-width:680px){.row{grid-template-columns:1fr}.reveal{grid-template-columns:1fr;justify-items:center;text-align:center}.dish{justify-content:center}.logos img{height:30px}.tk-l,.tk-r{min-width:104px}}
 </style>
 </head>
 <body>
@@ -78,86 +95,137 @@ footer a{color:#fff}
     <nav class="nav"><a href="./">Menu &amp; rundown</a><a href="directions.html">Directions</a></nav>
   </div>
   <div class="kick">GALA DINNER · THU 3 DEC 2026 · 9/F FACULTY LOUNGE</div>
-  <h1>Find my seat<span>查看我的座位 · Enter your email and surname to see your table</span></h1>
+  <h1>Find my seat<span>查看我的座位 · Enter your name to see your table</span></h1>
 </div></header>
 
 <main class="wrap">
   <section class="card find" aria-labelledby="fh">
     <h2 id="fh">Where am I sitting? 我坐在哪裡？</h2>
-    <p>Use the same email you used to choose your main course.</p>
+    <p>Type your first name and surname as you registered. 請輸入你登記的名字及姓氏。</p>
     <form id="f" class="row" novalidate>
-      <input id="email" type="email" placeholder="Email 電郵" autocomplete="email" aria-label="Email">
+      <input id="first" placeholder="First name 名字" autocomplete="given-name" aria-label="First name">
       <input id="sur" placeholder="Surname 姓氏" autocomplete="family-name" aria-label="Surname">
       <button class="btn" id="go" type="submit">Find my seat</button>
     </form>
     <p class="msg" id="msg" role="status" aria-live="polite"></p>
+    <div class="pick" id="pick" hidden></div>
     <div class="result" id="result" hidden>
-      <div class="tnum"><div><small>TABLE</small><b id="rT"></b></div></div>
-      <div>
-        <div class="res-h">Welcome, <em id="rName"></em></div>
-        <p class="res-p" id="rSeat"></p>
-        <div class="dish" id="rDish"></div>
+      <div class="reveal">
+        <div class="ticket">
+          <div class="tk-l"><small>TABLE 枱</small><b id="rT">0</b></div>
+          <div class="tk-r"><small>SEAT 座</small><b id="rS">0</b></div>
+        </div>
+        <div class="who">
+          <div class="res-h">Welcome, <em id="rName"></em>!</div>
+          <p class="res-p" id="rSeat"></p>
+          <div class="dish" id="rDish"></div>
+          <a class="btn ghost sm2" href="#plan-sec" id="toPlan">See it on the floor plan ↓</a>
+        </div>
       </div>
+      <div class="mates" id="mates"></div>
     </div>
   </section>
 
-  <section class="card plancard" aria-labelledby="ph">
+  <section class="card plancard" id="plan-sec" aria-labelledby="ph">
     <div class="plan-h"><h2 id="ph">Floor plan · 座位圖</h2><span>Faculty Lounge, 9/F · LED wall &amp; podium on the right</span></div>
     <div class="planwrap" id="plan"></div>
     <div class="soon" id="soon" hidden><b>Seating plan coming soon</b><p>座位安排即將公佈，請稍後再查看。</p></div>
     <div class="legend" id="legend"></div>
-    <p class="hint">Seat colours show each guest’s main course, for the kitchen and serving team. Names are not shown.</p>
+    <p class="hint">Seat colours show each guest’s main course, for the kitchen and serving team.</p>
   </section>
 </main>
 <footer>NEXX Innovation Alliance · Hong Kong Society of Artificial Intelligence and Innovation · Lost? Call Mann Yim <a href="tel:+85294221451">9422 1451</a></footer>
 
+<canvas id="fx" aria-hidden="true"></canvas>
 <script src="config.js"></script>
 <script src="assets/seatplan.js"></script>
 <script>
 {
 const API=window.GALA_API||'', $=id=>document.getElementById(id), M=SeatPlan.MAIN;
 const code=(new URLSearchParams(location.search).get('g')||'').toUpperCase().replace(/[^A-Z0-9]/g,'').slice(0,12);
-let data=null;
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+let data=null, me=null;
 $('legend').innerHTML=Object.keys(M).map(k=>`<span><i style="background:${M[k].c}"></i>${M[k].en} <small style="color:var(--soft)">${M[k].zh}</small></span>`).join('')+
  '<span><i class="me"></i>Your seat</span><span><i class="empty"></i>Empty seat</span>';
 async function api(p){ const r=await fetch(API,{method:'POST',body:JSON.stringify(Object.assign({action:'seating'},p))}); const j=await r.json(); if(!j.ok) throw new Error(j.error||'Error'); return j; }
 function draw(){
-  const pub=data&&data.published; $('soon').hidden=pub!==false;
+  $('soon').hidden=!(data&&data.published===false);
   const map={}; (data&&data.seats||[]).forEach(x=>map[x.t+'-'+x.s]=x.m);
-  const me=data&&data.me&&data.me.table?data.me:null;
-  SeatPlan.render($('plan'),{
-    tableClass:t=>me&&me.table===t?'hl':'',
-    seat:(t,s)=>{ const m=map[t+'-'+s], isMe=me&&me.table===t&&me.seat===s;
-      if(m===undefined) return {title:`Table ${t}, seat ${s}: empty`};
-      return {color:M[m]?M[m].c:null, cls:'taken'+(M[m]?'':' nochoice'), me:isMe, title:`Table ${t}, seat ${s}${isMe?' (you)':''}${M[m]?': '+M[m].en:''}`}; }
+  const m=me&&me.table?me:null;
+  const svg=SeatPlan.render($('plan'),{
+    tableClass:t=>m&&m.table===t?'hl':'',
+    seat:(t,s)=>{ const k=map[t+'-'+s], isMe=m&&m.table===t&&m.seat===s;
+      if(k===undefined) return {title:`Table ${t}, seat ${s}: empty`, cls:m&&m.table!==t?'dim':''};
+      return {color:M[k]?M[k].c:null, cls:'taken'+(M[k]?'':' nochoice')+(m&&m.table!==t?' dim':''), me:isMe, title:`Table ${t}, seat ${s}${isMe?' (you)':''}${M[k]?': '+M[k].en:''}`}; }
   });
-  if(me){ const g=document.querySelector(`.seat[data-t="${me.table}"][data-s="${me.seat}"]`); if(g){ const w=$('plan'); const r=g.getBoundingClientRect(), wr=w.getBoundingClientRect(); w.scrollLeft+=r.left-wr.left-wr.width/2; } }
+  return svg;
 }
-function showMe(){
-  const me=data.me, res=$('result');
-  if(!data.published){ $('msg').textContent='The seating plan has not been published yet. Please check again later. 座位安排尚未公佈。'; res.hidden=true; return; }
-  if(!me){ $('msg').textContent= data.notFound ? 'We could not find you. Please check your email and surname, or ask our team on arrival. 找不到你的資料。' : ''; res.hidden=true; return; }
-  if(!me.table){ $('msg').textContent='Hi '+(me.firstName||'')+', your seat has not been assigned yet. Our team will guide you on arrival. 你的座位尚未編排。'; res.hidden=true; return; }
-  $('msg').textContent=''; res.hidden=false;
-  $('rT').textContent=me.table; $('rName').textContent=[me.firstName,me.surname].filter(Boolean).join(' ');
-  $('rSeat').textContent=`Table ${me.table} · Seat ${me.seat}  ·  第 ${me.table} 枱 第 ${me.seat} 座`;
-  const d=$('rDish'); d.textContent=''; if(me.main&&M[me.main]){ const i=document.createElement('i'); i.style.background=M[me.main].c; d.append(i, 'Your main course: '+M[me.main].en+' '+M[me.main].zh); }
-  res.scrollIntoView({behavior:'smooth',block:'nearest'});
+function zoomTo(svg,t){
+  if(!svg) return; const full=[0,0,1000,+svg.getAttribute('viewBox').split(' ')[3]];
+  const col=(t-1)%3,row=Math.floor((t-1)/3), cx=[40,330,620][col]+118, cy=(full[3]>650?[150,452]:[118,388])[row]+43;
+  const tgt=[cx-230,cy-150,460,300];
+  if(reduce){ svg.setAttribute('viewBox',full.join(' ')); return; }
+  svg.setAttribute('viewBox',full.join(' '));
+  let st=null; const dur=1400, hold=1600;
+  const ease=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+  const lerp=(a,b,k)=>a.map((v,i)=>v+(b[i]-v)*k);
+  function step(ts){ if(st===null) st=ts; const e=ts-st;
+    let vb; if(e<dur) vb=lerp(full,tgt,ease(e/dur)); else if(e<dur+hold) vb=tgt; else if(e<dur*2+hold) vb=lerp(tgt,full,ease((e-dur-hold)/dur)); else { svg.setAttribute('viewBox',full.join(' ')); return; }
+    svg.setAttribute('viewBox',vb.join(' ')); requestAnimationFrame(step); }
+  requestAnimationFrame(step);
+}
+function countUp(el,to,ms){ if(reduce){el.textContent=to;return;} const t0=performance.now(); (function f(n){ const k=Math.min(1,(n-t0)/ms); el.textContent=Math.max(1,Math.round(to*k)); if(k<1) requestAnimationFrame(f); })(t0); }
+function confetti(){
+  if(reduce) return; const cv=$('fx'),ctx=cv.getContext('2d'),dpr=Math.min(devicePixelRatio||1,2),W=innerWidth,H=innerHeight;
+  cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
+  const cols=['#b2351f','#c9973a','#3e7a3b','#2f6fa3','#ffd36b','#ff9fd0'];
+  const P=Array.from({length:140},(_,i)=>({x:W/2+(Math.random()-.5)*120,y:H*.3,vx:(Math.random()-.5)*14,vy:-Math.random()*12-4,s:5+Math.random()*6,r:Math.random()*6,vr:(Math.random()-.5)*.3,c:cols[i%6]}));
+  let t=0;(function tick(){ctx.clearRect(0,0,W,H);t++;P.forEach(p=>{p.vy+=.3;p.vx*=.99;p.x+=p.vx;p.y+=p.vy;p.r+=p.vr;ctx.save();ctx.translate(p.x,p.y);ctx.rotate(p.r);ctx.globalAlpha=Math.max(0,1-t/150);ctx.fillStyle=p.c;ctx.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);ctx.restore();});if(t<150)requestAnimationFrame(tick);else ctx.clearRect(0,0,W,H);})();
+}
+function reveal(m){
+  me=m; const res=$('result'); $('pick').hidden=true;
+  if(!m.table){ $('msg').textContent='Hi '+(m.firstName||'')+', your seat has not been assigned yet. Our team will guide you on arrival. 你的座位尚未編排。'; res.hidden=true; draw(); return; }
+  $('msg').textContent=''; res.hidden=false; res.style.animation='none'; void res.offsetWidth; res.style.animation='';
+  res.querySelector('.ticket').style.animation='none'; void res.offsetWidth; res.querySelector('.ticket').style.animation='';
+  countUp($('rT'),m.table,700); countUp($('rS'),m.seat,900);
+  $('rName').textContent=[m.firstName,m.surname].filter(Boolean).join(' ');
+  $('rSeat').textContent=`Table ${m.table} · Seat ${m.seat}  ·  第 ${m.table} 枱 第 ${m.seat} 座`;
+  const d=$('rDish'); d.textContent=''; if(m.main&&M[m.main]){ const i=document.createElement('i'); i.style.background=M[m.main].c; d.append(i,'Your main course: '+M[m.main].en+' · '+M[m.main].zh); }
+  const mt=$('mates'); mt.textContent='';
+  const all=[{s:m.seat,n:[m.firstName,m.surname].filter(Boolean).join(' '),me:true}].concat(m.mates||[]).sort((a,b)=>a.s-b.s);
+  const h=document.createElement('h3'); h.textContent=`At Table ${m.table} with you · 同枱嘉賓`; const ul=document.createElement('ul');
+  all.forEach((x,i)=>{ const li=document.createElement('li'); if(x.me) li.className='me'; li.style.animationDelay=(0.5+i*0.08)+'s'; const b=document.createElement('b'); b.textContent=x.s||'?'; li.append(b, x.me?x.n+' (you)':x.n); ul.append(li); });
+  mt.append(h,ul);
+  const svg=draw(); confetti();
+  res.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'});
+  setTimeout(()=>{ const ps=$('plan-sec'); zoomTo(svg,m.table); },900);
+}
+function choose(list){
+  const pk=$('pick'); pk.textContent=''; pk.hidden=false; $('result').hidden=true;
+  const p=document.createElement('span'); p.textContent='We found '+list.length+' guests with this name. Which one are you? '; pk.append(p);
+  list.forEach(m=>{ const b=document.createElement('button'); b.type='button'; b.className='btn ghost sm2'; b.style.marginTop='0';
+    b.textContent=[m.firstName,m.surname].join(' ')+(m.table?` · Table ${m.table} Seat ${m.seat}`:''); b.onclick=()=>reveal(m); pk.append(b); });
 }
 async function load(p){
-  $('go').classList.add('busy');
-  try{ data=await api(p||{}); draw(); if(p&&(p.code||p.email)) showMe(); else if(!data.published) $('msg').textContent=''; }
-  catch(e){ $('msg').textContent='Could not load the seating plan. Please refresh. 無法載入，請重新整理。'; data={published:false,seats:[]}; draw(); }
+  $('go').classList.add('busy'); $('msg').textContent='';
+  try{ data=await api(p||{}); me=null; draw();
+    if(p&&(p.code||p.surname)){
+      if(!data.published){ $('msg').textContent='The seating plan has not been published yet. Please check again later. 座位安排尚未公佈。'; $('result').hidden=true; }
+      else if(data.matches&&data.matches.length>1) choose(data.matches);
+      else if(data.me) reveal(data.me);
+      else { $('msg').textContent='We could not find that name. Please check the spelling (as you registered), or ask our team on arrival. 找不到此名字，請檢查拼寫。'; $('result').hidden=true; $('pick').hidden=true; }
+    }
+  }catch(e){ $('msg').textContent='Could not load the seating plan. Please refresh. 無法載入，請重新整理。'; data={published:false,seats:[]}; draw(); }
   finally{ $('go').classList.remove('busy'); }
 }
-$('f').addEventListener('submit',e=>{ e.preventDefault(); const email=$('email').value.trim(), surname=$('sur').value.trim();
-  if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)||!surname){ $('msg').textContent='Please enter your email and surname. 請輸入電郵及姓氏。'; return; }
-  try{ localStorage.setItem('gala26-seat',JSON.stringify({email,surname})); }catch(_){}
-  load({email,surname}); });
-let saved=null; try{ saved=JSON.parse(localStorage.getItem('gala26-seat')||'null'); }catch(_){}
-if(saved){ $('email').value=saved.email||''; $('sur').value=saved.surname||''; }
+$('f').addEventListener('submit',e=>{ e.preventDefault(); const firstName=$('first').value.trim(), surname=$('sur').value.trim();
+  if(!firstName||!surname){ $('msg').textContent='Please enter your first name and surname. 請輸入名字及姓氏。'; return; }
+  try{ localStorage.setItem('gala26-seat2',JSON.stringify({firstName,surname})); }catch(_){}
+  load({firstName,surname}); });
+let saved=null; try{ saved=JSON.parse(localStorage.getItem('gala26-seat2')||'null'); }catch(_){}
+if(saved){ $('first').value=saved.firstName||''; $('sur').value=saved.surname||''; }
 SeatPlan.render($('plan'),{});
-if(code) load({code}); else if(saved&&saved.email) load(saved); else load({});
+if(code) load({code}); else load({});
 }
 </script>
 </body>

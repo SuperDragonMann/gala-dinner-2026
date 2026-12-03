@@ -235,24 +235,40 @@ function adminSeats_(key, changes) {
 /** Public: occupied seats (main-course letter only, no names) + the caller's own seat when they identify themselves. */
 function seating_(p) {
   const published = isPublished_();
-  const out = { published: published, tables: TABLES, seatsPerTable: SEATS_PER_TABLE, seats: [], me: null };
+  const out = { v: 2, published: published, tables: TABLES, seatsPerTable: SEATS_PER_TABLE, seats: [], me: null };
   if (!published) return out;
   const rows = guestSheet_().getDataRange().getValues();
   for (let i = 1; i < rows.length; i++) {
     const t = Number(rows[i][COL.Table]), st = Number(rows[i][COL.Seat]);
     if (t && st) out.seats.push({ t: t, s: st, m: String(rows[i][COL['Main Course']] || '').charAt(0) });
   }
-  const code = cleanCode_(p.code), email = String(p.email || '').trim().toLowerCase(), sur = String(p.surname || '').trim().toLowerCase();
-  let r = -1;
-  if (code) r = findRow_(rows, code, '');
-  if (r < 0 && email && sur) {
-    const k = findRow_(rows, '', email);
-    if (k > 0 && String(rows[k][COL.Surname]).trim().toLowerCase() === sur) r = k;
+  const nm = v => String(v || '').toLowerCase().replace(/[\s\-\.'’]/g, '');
+  const code = cleanCode_(p.code), email = String(p.email || '').trim().toLowerCase();
+  const fn = nm(p.firstName), sn = nm(p.surname);
+  const hits = [];
+  if (code) { const k = findRow_(rows, code, ''); if (k > 0) hits.push(k); }
+  if (!hits.length && sn) {
+    for (let i = 1; i < rows.length; i++) {
+      const rs = nm(rows[i][COL.Surname]), rf = nm(rows[i][COL['First Name']]);
+      if (!rs && !rf) continue;
+      const surOk = rs === sn, emailOk = email && String(rows[i][COL.Email]).trim().toLowerCase() === email;
+      const firstOk = fn && (rf === fn || (fn.length >= 2 && rf.indexOf(fn) === 0));
+      if (surOk && (emailOk || firstOk)) hits.push(i);
+    }
   }
-  if (r > 0) {
+  const pack = r => {
     const g = rowToGuest_(rows[r]);
-    out.me = { firstName: g.firstName, surname: g.surname, main: g.main, table: g.table, seat: g.seat, code: g.code };
-  } else if (code || email) out.notFound = true;
+    const mates = [];
+    if (g.table) for (let i = 1; i < rows.length; i++) {
+      if (i !== r && Number(rows[i][COL.Table]) === Number(g.table)) {
+        mates.push({ s: Number(rows[i][COL.Seat]), n: [rows[i][COL['First Name']], rows[i][COL.Surname]].filter(String).join(' ') });
+      }
+    }
+    mates.sort((a, b) => a.s - b.s);
+    return { firstName: g.firstName, surname: g.surname, main: g.main, table: g.table, seat: g.seat, code: g.code, mates: mates };
+  };
+  if (hits.length) { out.matches = hits.map(pack); out.me = out.matches[0]; }
+  else if (code || email || sn) out.notFound = true;
   return out;
 }
 

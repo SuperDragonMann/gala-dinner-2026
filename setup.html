@@ -39,7 +39,7 @@ textarea{width:100%;height:110px;margin-top:8px;font:12px ui-monospace,monospace
 </style>
 </head>
 <body>
-<header><h1>Admin setup · 管理設定</h1><p>Turn on the seating plan in your Google Sheet. One-time, about 2 minutes.</p></header>
+<header><h1>Admin setup · 管理設定</h1><p>Install the latest version in your Google Sheet (about 2 minutes). Latest: seat lookup by name.</p></header>
 <main class="wrap">
   <div class="status" id="status"><span class="l"></span><div><b id="sT">Checking your system…</b><span id="sD"></span></div></div>
 
@@ -72,7 +72,7 @@ $('copy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('code').
 async function check(){
   const s=$('status'); s.className='status'; $('sT').textContent='Checking your system…'; $('sD').textContent='';
   try{ const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'seating'})}).then(r=>r.json());
-    if(r.ok && 'published' in r){ s.className='status ok'; $('sT').textContent='All set — seating plan is installed ✓'; $('sD').textContent=r.published?'Seating is currently published to guests.':'Seating is hidden from guests until you switch Publish on.'; }
+    if(r.ok && r.v>=2){ s.className='status ok'; $('sT').textContent='All set — seating plan is installed ✓'; $('sD').textContent=r.published?'Seating is currently published to guests.':'Seating is hidden from guests until you switch Publish on.'; }
     else { s.className='status bad'; $('sT').textContent='Update needed — follow steps 1–3 below'; $('sD').textContent='The menu form still works; only the seating plan is waiting for this update.'; }
   }catch(e){ s.className='status bad'; $('sT').textContent='Could not reach your Google script'; $('sD').textContent=String(e.message||e); }
 }
