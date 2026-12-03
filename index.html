@@ -604,5 +604,64 @@ const timer=setTimeout(()=>{$('loading').textContent='Still loading… please re
 api('guest',{code:CODE}).then(r=>{clearTimeout(timer);start(r);}).catch(()=>{clearTimeout(timer);start(null);});
 }
 </script>
+<div class="qrm" id="qrm" role="dialog" aria-modal="true" aria-labelledby="qrm-t" hidden>
+  <div class="qrm-card">
+    <div class="qrm-ic" aria-hidden="true"><svg viewBox="0 0 48 48"><rect x="6" y="6" width="14" height="14" rx="2"/><rect x="28" y="6" width="14" height="14" rx="2"/><rect x="6" y="28" width="14" height="14" rx="2"/><path d="M28 28h5v5h-5zM37 28h5M28 37v5M33 37h4v5M42 33v9"/><rect x="11" y="11" width="4" height="4"/><rect x="33" y="11" width="4" height="4"/><rect x="11" y="33" width="4" height="4"/></svg></div>
+    <div class="qrm-k">BEFORE YOU START · 開始前</div>
+    <h2 id="qrm-t">Have you received your CityU QR code email?</h2>
+    <p class="qrm-zh">你是否已收到城大發出、附有 QR 碼連結的電郵？</p>
+    <p>You will need it to <b>scan in at the CityU entry gates</b> on 3 Dec. Please check your inbox (and spam / junk folder) for the email from City University of Hong Kong.</p>
+    <p class="qrm-zh2">入閘時須掃描此 QR 碼，請檢查收件箱及垃圾郵件。</p>
+    <div class="qrm-help" id="qrm-help" hidden>
+      <b>Can't find it? 找不到電郵？</b>
+      <ol><li>Search your mailbox for <b>“CityU”</b> or <b>“QR”</b>, including spam / junk.</li><li>Still missing? Contact <b>Mann Yim</b> on <a href="tel:+85294221451">9422 1451</a> before the event.</li></ol>
+    </div>
+    <div class="qrm-btns">
+      <button type="button" class="qrm-yes" id="qrm-yes">Yes, I have it · 已收到</button>
+      <button type="button" class="qrm-no" id="qrm-no">Not yet · 未收到</button>
+    </div>
+    <button type="button" class="qrm-x" id="qrm-x" aria-label="Close">×</button>
+  </div>
+</div>
+<style>
+.qrm{position:fixed;inset:0;z-index:100;display:grid;place-items:center;padding:16px;background:rgba(35,22,16,.62);backdrop-filter:blur(4px);animation:qrmF .25s ease-out}
+.qrm[hidden]{display:none}
+.qrm-card{position:relative;width:min(460px,100%);max-height:calc(100vh - 32px);overflow:auto;background:#fffaf0;color:#2a1d17;border-radius:20px;padding:26px 24px 22px;text-align:center;box-shadow:0 30px 60px -20px rgba(0,0,0,.6);border-top:6px solid #b2351f;animation:qrmP .45s cubic-bezier(.3,1.4,.5,1);font:15.5px/1.55 "Noto Sans HK",system-ui,sans-serif}
+@keyframes qrmF{from{opacity:0}}@keyframes qrmP{from{opacity:0;transform:translateY(24px) scale(.94)}}
+.qrm-ic{width:68px;height:68px;margin:0 auto 10px;border-radius:18px;background:#b2351f;display:grid;place-items:center;animation:qrmB 2s ease-in-out infinite}
+.qrm-ic svg{width:42px;height:42px;fill:none;stroke:#fff6e6;stroke-width:2.6;stroke-linejoin:round}
+.qrm-ic svg rect[width="4"]{fill:#fff6e6;stroke:none}
+@keyframes qrmB{50%{transform:translateY(-4px)}}
+.qrm-k{font:800 12px/1 Archivo,"Noto Sans HK",sans-serif;letter-spacing:.14em;color:#c9973a}
+.qrm-card h2{margin:8px 0 0;font:700 22px/1.2 "Noto Sans HK",sans-serif;color:#b2351f;text-wrap:balance}
+.qrm-zh{margin:6px 0 12px;font-weight:700;font-size:16px}
+.qrm-card p{margin:0}
+.qrm-zh2{margin-top:4px!important;color:#6b5a4e;font-size:14px}
+.qrm-help{margin-top:14px;text-align:left;background:#fff3df;border-left:4px solid #c9973a;border-radius:0 10px 10px 0;padding:10px 14px;font-size:14.5px}
+.qrm-help ol{margin:6px 0 0;padding-left:20px}
+.qrm-help a{color:#b2351f;font-weight:700}
+.qrm-btns{display:grid;gap:10px;margin-top:18px}
+.qrm-btns button{min-height:50px;border-radius:12px;font:700 16px "Noto Sans HK",sans-serif;cursor:pointer;border:2px solid #b2351f}
+.qrm-yes{background:#b2351f;color:#fff}.qrm-yes:hover{background:#8f2915}
+.qrm-no{background:#fff;color:#b2351f}
+.qrm-x{position:absolute;right:10px;top:10px;width:40px;height:40px;border:0;background:none;font-size:26px;color:#6b5a4e;cursor:pointer;border-radius:50%}
+.qrm-x:hover{background:#f1e6d2}
+.qrm button:focus-visible{outline:3px solid rgba(178,53,31,.45);outline-offset:2px}
+@media(prefers-reduced-motion:reduce){.qrm,.qrm-card,.qrm-ic{animation:none}}
+</style>
+<script>
+{
+const m=document.getElementById('qrm'), K='gala26-qr-ok';
+let seen=false; try{seen=sessionStorage.getItem(K)==='1'||localStorage.getItem(K)==='1';}catch(e){}
+const close=(ok)=>{m.hidden=true; document.body.style.overflow=''; try{(ok?localStorage:sessionStorage).setItem(K,'1');}catch(e){}};
+if(!seen){ m.hidden=false; document.body.style.overflow='hidden'; setTimeout(()=>document.getElementById('qrm-yes').focus(),300); }
+document.getElementById('qrm-yes').onclick=()=>close(true);
+document.getElementById('qrm-x').onclick=()=>close(false);
+document.getElementById('qrm-no').onclick=function(){ const h=document.getElementById('qrm-help'); if(h.hidden){h.hidden=false; this.textContent='Continue to the page · 繼續';} else close(false); };
+m.addEventListener('click',e=>{ if(e.target===m) close(false); });
+document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&!m.hidden) close(false); });
+}
+</script>
+
 </body>
 </html>
