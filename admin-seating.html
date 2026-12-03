@@ -48,7 +48,7 @@ header a{color:#fff6e6;font-size:14px}
 .btn{min-height:38px;border-radius:10px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 14px "Noto Sans HK",sans-serif;padding:0 14px;cursor:pointer}
 .btn:hover{background:var(--red-d)}.btn.ghost{background:#fff;color:var(--red)}.btn.ghost:hover{background:#fff1ea}
 .btn[disabled]{opacity:.45;cursor:default}
-.planwrap{overflow-x:auto}.planwrap .plan{min-width:760px}
+.planwrap{overflow-x:auto}.planwrap .plan{min-width:900px}
 .legend{display:flex;flex-wrap:wrap;gap:8px 16px;margin:10px 4px;font-size:13.5px}
 .legend span{display:inline-flex;align-items:center;gap:6px}
 .legend i{width:14px;height:14px;border-radius:50%}
@@ -135,10 +135,11 @@ function render(){
     n.append(nb,ns); const ts=document.createElement('span'); ts.className='ts'+(g.table?'':' no'); ts.textContent=g.table?`T${g.table}·S${g.seat}`:'—';
     b.append(i,n,ts); L.append(b); });
   SeatPlan.render($('plan'),{
+    names:true,
     tableSub:t=>{const n=G.filter(g=>g.table===t).length; return n+'/8';},
     seat:(t,s)=>{ const g=at(t,s);
       if(!g) return {cls:sel?'target':'', title:`Table ${t} seat ${s}: empty${sel?' — click to seat '+name(sel):''}`};
-      return {color:col(g), cls:'taken'+(M[g.main]?'':' nochoice')+(sel===g?' sel':''), label:initials(g).toUpperCase(), title:`T${t} S${s}: ${name(g)}${g.main?' — '+M[g.main].en:''}${g.dietary?' · '+g.dietary:''}`}; },
+      return {color:col(g), cls:'taken'+(M[g.main]?'':' nochoice')+(sel===g?' sel':''), label:(g.main||String(s)), name:[g.firstName||'',g.surname||''].filter(Boolean).length?[g.firstName||'',g.surname||'']:[g.email||g.code], title:`T${t} S${s}: ${name(g)}${g.main?' — '+M[g.main].en:''}${g.dietary?' · '+g.dietary:''}`}; },
     onSeat
   });
   $('tables').innerHTML='';
