@@ -77,7 +77,7 @@ header a{color:#fff6e6;font-size:14px}
   <a href="seating.html" target="_blank" rel="noopener">Guest view ↗</a>
 </header>
 
-<div class="card gate hide" id="gate"><b>Admin key needed.</b><p>Open this page from the admin link in the Google Sheet (Summary tab, cell I2), then click “Seating”.</p></div>
+<div class="card gate hide" id="gate"><b>Admin key needed.</b><p>Open this page from the admin link in the Google Sheet (Summary tab, cell I2), or save your key once on the <a href="setup.html">Admin setup</a> page.</p></div>
 
 <div class="wrap hide" id="app">
   <div class="stats" id="stats"></div>
@@ -106,7 +106,8 @@ header a{color:#fff6e6;font-size:14px}
 <script>
 {
 const API=window.GALA_API||'', $=id=>document.getElementById(id), M=SeatPlan.MAIN;
-const KEY=new URLSearchParams(location.search).get('k')||'';
+let KEY=new URLSearchParams(location.search).get('k')||'';
+try{ if(KEY) localStorage.setItem('gala26-admin-key',KEY); else KEY=localStorage.getItem('gala26-admin-key')||''; }catch(_){}
 let G=[], sel=null, published=false, busy=false;
 if(KEY) $('backAdmin').href='admin.html?k='+encodeURIComponent(KEY);
 const name=g=>[g.firstName,g.surname].filter(Boolean).join(' ')||g.email||g.code;

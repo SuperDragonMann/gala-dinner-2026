@@ -130,6 +130,7 @@ const API = window.GALA_API || '';
 const $ = id => document.getElementById(id);
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 let KEY = new URLSearchParams(location.search).get('k') || '';
+try{ if(KEY) localStorage.setItem('gala26-admin-key',KEY); else KEY=localStorage.getItem('gala26-admin-key')||''; }catch(_){}
 if(KEY) document.getElementById('seatLink').href='admin-seating.html?k='+encodeURIComponent(KEY);
 let data = null, editing = null, sortKey = 'name', sortDir = 1;
 
@@ -227,7 +228,7 @@ $('csvBtn').addEventListener('click',()=>{
   const csv='﻿'+cols.join(',')+'\n'+data.guests.map(g=>cols.map(c=>q(c==='main'&&g.main?data.mains[g.main]:g[c])).join(',')).join('\n');
   const a=document.createElement('a'); a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'})); a.download='gala-menu-choices.csv'; document.body.appendChild(a); a.click(); a.remove();
 });
-$('keyForm').addEventListener('submit',e=>{ e.preventDefault(); KEY=$('keyIn').value.trim(); history.replaceState(null,'','?k='+encodeURIComponent(KEY)); load(); });
+$('keyForm').addEventListener('submit',e=>{ e.preventDefault(); KEY=$('keyIn').value.trim(); history.replaceState(null,'','?k='+encodeURIComponent(KEY)); try{localStorage.setItem('gala26-admin-key',KEY);}catch(_){} load(); });
 setInterval(()=>{ if(data && !$('dlg').open && document.visibilityState==='visible') api('adminData').then(r=>{data=r;render();}).catch(()=>{}); },60000);
 if(KEY) load(); else $('gate').classList.remove('hide');
 }

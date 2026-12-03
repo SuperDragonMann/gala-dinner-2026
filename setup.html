@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Admin setup · Gala Dinner 2026</title>
+<link rel="icon" href="assets/favicon.png">
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&family=Noto+Sans+HK:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm checklist for the organiser  IDEA: a pre-flight checklist  PICTURE: live status light
+   COLOUR: gala red/cream/ink, green for done  TYPE: Archivo + Noto Sans HK  LAYOUT: status, 4 numbered steps, links */
+:root{--red:#b2351f;--red-d:#8f2915;--cream:#f6ead3;--paper:#fffaf0;--ink:#231a15;--soft:#6b5a4e;--line:#e6d6b8;--green:#3e7a3b}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.55 "Noto Sans HK",system-ui,sans-serif}
+header{background:var(--red);color:#fff6e6;padding:22px max(5vw,16px)}
+header h1{margin:0;font:800 clamp(26px,4vw,40px)/1.1 Archivo,sans-serif;font-stretch:110%}
+header p{margin:6px 0 0;opacity:.9}
+.wrap{max-width:860px;margin:0 auto;padding:24px max(5vw,16px) 50px}
+.status{display:flex;gap:14px;align-items:center;padding:16px 18px;border-radius:16px;background:var(--paper);border:2px solid var(--line);margin-bottom:20px}
+.status .l{flex:none;width:18px;height:18px;border-radius:50%;background:#c9a64a;box-shadow:0 0 0 5px rgba(201,166,74,.2)}
+.status.ok{border-color:var(--green)}.status.ok .l{background:var(--green);box-shadow:0 0 0 5px rgba(62,122,59,.2)}
+.status.bad{border-color:var(--red)}.status.bad .l{background:var(--red);box-shadow:0 0 0 5px rgba(178,53,31,.2)}
+.status b{display:block}
+.status span{color:var(--soft);font-size:14px}
+ol.steps{list-style:none;margin:0;padding:0;counter-reset:s}
+.steps>li{counter-increment:s;position:relative;background:var(--paper);border:1px solid var(--line);border-radius:16px;padding:18px 18px 18px 66px;margin-bottom:12px}
+.steps>li::before{content:counter(s);position:absolute;left:16px;top:16px;width:36px;height:36px;border-radius:10px;background:var(--ink);color:#fff;display:grid;place-items:center;font:800 18px Archivo,sans-serif}
+.steps h2{margin:0 0 4px;font:800 18px Archivo,sans-serif;font-stretch:108%}
+.steps p{margin:4px 0}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:46px;margin-top:8px;padding:0 18px;border-radius:12px;border:2px solid var(--red);background:var(--red);color:#fff;font:700 15px "Noto Sans HK",sans-serif;cursor:pointer;text-decoration:none}
+.btn:hover{background:var(--red-d)}.btn.ghost{background:#fff;color:var(--red)}
+code,kbd{background:#efe3cc;border-radius:6px;padding:1px 6px;font-size:14px}
+textarea{width:100%;height:110px;margin-top:8px;font:12px ui-monospace,monospace;border:1px solid var(--line);border-radius:10px;padding:8px;background:#fff}
+.links{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;margin-top:8px}
+.links a{display:block;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 14px;text-decoration:none;color:var(--ink)}
+.links a b{display:block;color:var(--red)}
+.links a span{font-size:13.5px;color:var(--soft)}
+</style>
+</head>
+<body>
+<header><h1>Admin setup · 管理設定</h1><p>Turn on the seating plan in your Google Sheet. One-time, about 2 minutes.</p></header>
+<main class="wrap">
+  <div class="status" id="status"><span class="l"></span><div><b id="sT">Checking your system…</b><span id="sD"></span></div></div>
+
+  <ol class="steps">
+    <li><h2>Copy the latest code</h2>
+      <p>Click the button. The full script is copied to your clipboard.</p>
+      <button class="btn" id="copy" type="button">Copy code</button>
+      <textarea id="code" readonly aria-label="Apps Script code">Loading…</textarea></li>
+    <li><h2>Paste it into Apps Script</h2>
+      <p>Open your Google Sheet <b>Gala Dinner 2026 – Menu Choices</b> → <b>Extensions → Apps Script</b>. Click inside <code>Code.gs</code>, press <kbd>Cmd/Ctrl + A</kbd>, then <kbd>Cmd/Ctrl + V</kbd>, then 💾 <b>Save</b>.</p>
+      <a class="btn ghost" href="https://docs.google.com/spreadsheets/u/0/" target="_blank" rel="noopener">Open Google Sheets ↗</a></li>
+    <li><h2>Publish the new version</h2>
+      <p><b>Deploy → Manage deployments → ✏️ (pencil) → Version: New version → Deploy.</b> The link stays the same, nothing else changes.</p></li>
+    <li><h2>Check</h2>
+      <p>Come back here and press the button. The light turns green when seating is ready.</p>
+      <button class="btn" id="recheck" type="button">Check again</button></li>
+  </ol>
+
+  <h2 style="font:800 20px Archivo,sans-serif;margin:26px 0 6px">Your admin links</h2>
+  <p style="margin:0;color:var(--soft);font-size:14.5px">Paste your admin key once (from the Sheet: Summary tab, cell I2 — the part after <code>?k=</code>). It is saved on this device only.</p>
+  <p style="display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 0"><input id="key" style="flex:1 1 240px;font:16px sans-serif;padding:10px;border:1.5px solid #d6c29d;border-radius:10px" placeholder="Admin key or full admin link"><button class="btn" id="saveKey" type="button" style="margin:0">Save</button></p>
+  <div class="links" id="links"></div>
+</main>
+<script src="config.js"></script>
+<script>
+{
+const API=window.GALA_API||'', $=id=>document.getElementById(id);
+fetch('Code.gs',{cache:'no-store'}).then(r=>r.text()).then(t=>$('code').value=t).catch(()=>$('code').value='Could not load — open Code.gs on GitHub instead.');
+$('copy').onclick=async()=>{ try{ await navigator.clipboard.writeText($('code').value); $('copy').textContent='Copied ✓'; }catch(e){ $('code').select(); $('copy').textContent='Press Cmd/Ctrl + C'; } };
+async function check(){
+  const s=$('status'); s.className='status'; $('sT').textContent='Checking your system…'; $('sD').textContent='';
+  try{ const r=await fetch(API,{method:'POST',body:JSON.stringify({action:'seating'})}).then(r=>r.json());
+    if(r.ok && 'published' in r){ s.className='status ok'; $('sT').textContent='All set — seating plan is installed ✓'; $('sD').textContent=r.published?'Seating is currently published to guests.':'Seating is hidden from guests until you switch Publish on.'; }
+    else { s.className='status bad'; $('sT').textContent='Update needed — follow steps 1–3 below'; $('sD').textContent='The menu form still works; only the seating plan is waiting for this update.'; }
+  }catch(e){ s.className='status bad'; $('sT').textContent='Could not reach your Google script'; $('sD').textContent=String(e.message||e); }
+}
+$('recheck').onclick=check; check();
+let key=''; try{ key=localStorage.getItem('gala26-admin-key')||''; }catch(_){}
+const fromUrl=new URLSearchParams(location.search).get('k'); if(fromUrl) key=fromUrl;
+function links(){
+  const L=$('links'); L.textContent=''; const q=key?'?k='+encodeURIComponent(key):'';
+  [['admin.html'+q,'Guest & menu admin','Replies, dishes, edit guests'],['admin-seating.html'+q,'Seating plan admin','Assign tables, publish to guests'],
+   ['./','Guest menu page','Share with guests'],['seating.html','Guest: Find my seat','Share after publishing'],['directions.html','Guest: Directions','Share with guests']]
+  .forEach(([h,t,d])=>{ const a=document.createElement('a'); a.href=h; a.target='_blank'; a.rel='noopener'; const b=document.createElement('b'); b.textContent=t; const s=document.createElement('span'); s.textContent=d+(h.includes('admin')&&!key?' (add key first)':''); a.append(b,s); L.append(a); });
+}
+$('key').value=key;
+$('saveKey').onclick=()=>{ let v=$('key').value.trim(); const m=v.match(/[?&]k=([^&#\s]+)/); if(m) v=decodeURIComponent(m[1]); key=v; $('key').value=v; try{ localStorage.setItem('gala26-admin-key',v); }catch(_){} links(); };
+links();
+}
+</script>
+</body>
+</html>
